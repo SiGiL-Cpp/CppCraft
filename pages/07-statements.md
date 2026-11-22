@@ -399,324 +399,465 @@ from the correct branch in the now empty processor's pipeline.
     <rect id="cond" x="-14" y="-14" width="28" height="28" transform="rotate(45)" />
   </defs>
   <use href="#cond" x="-20" y="80" stroke-width="1.5" stroke="var(--aside-label)" fill="var(--aside)">
-    <animate attributeName="x" repeatCount="indefinite" dur="14.4s" begin="0ms"
-      values="-20; 760; 760" keyTimes="0; 0.7333; 1"></animate>
-    <animate attributeName="fill" repeatCount="indefinite" dur="14.4s" begin="0ms"
+    <animate attributename="x" repeatcount="indefinite" dur="28.8s" 
+      values="-20; 760; 760; -20; 760; 760" 
+      keyTimes="0; 0.3611; 0.5; 0.5; 0.8611; 1"/> 
+    <animate attributename="fill" repeatcount="indefinite" dur="28.8s" 
       values="
-        var(--aside);
-        var(--aside);
-        color-mix(in lab, var(--aside) 83%, var(--aside-label));
-        color-mix(in lab, var(--aside) 67%, var(--aside-label));
-        color-mix(in lab, var(--aside) 50%, var(--aside-label));
-        color-mix(in lab, var(--aside) 33%, var(--aside-label));
-        color-mix(in lab, var(--aside) 17%, var(--aside-label));
-        var(--aside-label);
-        var(--aside-label)"
+        color-mix(in lab, var(--aside) 100%, var(--aside-label)); 
+        color-mix(in lab, var(--aside) 100%, var(--aside-label)); 
+        color-mix(in lab, var(--aside) 83%, var(--aside-label)); 
+        color-mix(in lab, var(--aside) 67%, var(--aside-label)); 
+        color-mix(in lab, var(--aside) 50%, var(--aside-label)); 
+        color-mix(in lab, var(--aside) 33%, var(--aside-label)); 
+        color-mix(in lab, var(--aside) 17%, var(--aside-label)); 
+        color-mix(in lab, var(--aside) 0%, var(--aside-label)); 
+        color-mix(in lab, var(--aside) 0%, var(--aside-label)); 
+        color-mix(in lab, var(--aside) 100%, var(--aside-label)); 
+        color-mix(in lab, var(--aside) 100%, var(--aside-label)); 
+        color-mix(in lab, var(--aside) 83%, var(--aside-label)); 
+        color-mix(in lab, var(--aside) 67%, var(--aside-label)); 
+        color-mix(in lab, var(--aside) 50%, var(--aside-label)); 
+        color-mix(in lab, var(--aside) 33%, var(--aside-label)); 
+        color-mix(in lab, var(--aside) 17%, var(--aside-label)); 
+        color-mix(in lab, var(--aside) 0%, var(--aside-label)); 
+        color-mix(in lab, var(--aside) 0%, var(--aside-label))" 
       keyTimes="
-        0; 0.3611; 0.4074; 0.4537; 0.5; 0.5463; 0.5926; 0.6389; 1">
-    </animate>
+        0; 0.1806; 0.2049; 0.2257; 0.25; 0.2743; 0.2951; 0.3194; 0.5; 
+        0.5; 0.6806; 0.7049; 0.7257; 0.75; 0.7743; 0.7951; 0.8194; 1"/> 
   </use>
-  <circle cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
-    <animate attributeName="cx" repeatCount="indefinite" dur="28.8s" begin="-13600ms"
-      values="-20; 310; 310; 760; 760"
-      keyTimes="0; 0.1528; 0.2917; 0.5; 1">
-    </animate>
-    <animate attributeName="cy" repeatCount="indefinite" dur="28.8s" begin="-13600ms"
-      values="40; 40; 80; 80"
-      keyTimes="0; 0.2731; 0.2917; 1"></animate>
-    <animate attributeName="fill" repeatCount="indefinite" dur="28.8s" begin="-13600ms"
+  <circle id="C1" cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributename="cx" repeatcount="indefinite" dur="28.8s" 
+      values="700; 760; -20; 310; 310; 760; -20; 310; 310; 700" 
+      keyTimes="0; 0.0278; 0.0278; 0.1806; 0.3194; 0.5278; 0.5278; 0.6806; 0.8194; 1"/> 
+    <animate attributename="cy" repeatcount="indefinite" dur="28.8s" 
+      values="-20; -20; 40; 40; 80; 80; 40; 40; -20; -20" 
+      keyTimes="0; 0.0278; 0.0278; 0.3009; 0.3194; 0.5278; 0.5278; 0.8009; 0.8194; 1"/> 
+    <animate attributename="fill" repeatcount="indefinite" dur="28.8s" 
       values="
-        var(--illus);
-        var(--illus);
-        color-mix(in lab, var(--illus) 83%, var(--illus-label));
-        color-mix(in lab, var(--illus) 67%, var(--illus-label));
-        color-mix(in lab, var(--illus) 50%, var(--illus-label));
-        color-mix(in lab, var(--illus) 33%, var(--illus-label));
-        color-mix(in lab, var(--illus) 17%, var(--illus-label));
-        var(--illus-label);
-        var(--illus-label);"
-      keyTimes="0; 0.3194; 0.3426; 0.3657; 0.3889; 0.4120; 0.4352; 0.4583; 1">
-    </animate>
+	color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+	color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+	color-mix(in lab, var(--illus) 83%, var(--illus-label)); 
+	color-mix(in lab, var(--illus) 67%, var(--illus-label)); 
+	color-mix(in lab, var(--illus) 50%, var(--illus-label)); 
+	color-mix(in lab, var(--illus) 33%, var(--illus-label)); 
+	color-mix(in lab, var(--illus) 17%, var(--illus-label)); 
+	color-mix(in lab, var(--illus) 0%, var(--illus-label)); 
+	color-mix(in lab, var(--illus) 0%, var(--illus-label)); 
+	color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+	color-mix(in lab, var(--illus) 100%, var(--illus-label))" 
+      keyTimes="0; 0.3472; 0.3704; 0.3935; 0.4167; 0.4398; 0.463; 0.4861; 0.5278; 0.5278; 1"/> 
   </circle>
-  <circle cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
-    <animate attributeName="cx" repeatCount="indefinite" dur="28.8s" begin="-13600ms"
-      values="-20; 310; 310; 760; 760"
-      keyTimes="0; 0.1528; 0.2917; 0.5; 1">
-    </animate>
-    <animate attributeName="cy" repeatCount="indefinite" dur="28.8s" begin="-13600ms"
-      values="120; 120; 180; 180"
-      keyTimes="0; 0.2731; 0.2917; 1"></animate>
-  </circle>
-  <circle cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
-    <animate attributeName="cx" repeatCount="indefinite" dur="28.8s" begin="-12800ms"
-      values="-20; 250; 250; 760; 760"
-      keyTimes="0; 0.125; 0.2639; 0.5; 1">
-    </animate>
-    <animate attributeName="cy" repeatCount="indefinite" dur="28.8s" begin="-12800ms"
-      values="40; 40; 80; 80"
-      keyTimes="0; 0.2454; 0.2639; 1"></animate>
-    <animate attributeName="fill" repeatCount="indefinite" dur="28.8s" begin="-12800ms"
+  <circle id="C2" cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributename="cx" repeatcount="indefinite" dur="28.8s" 
+      values="700; 760; -20; 310; 310; 760; -20; 310; 310; 700" 
+      keyTimes="0; 0.0278; 0.0278; 0.1806; 0.3194; 0.5278; 0.5278; 0.6806; 0.8194; 1"/> 
+    <animate attributename="cy" repeatcount="indefinite" dur="28.8s" 
+      values="80; 80; 120; 120; 180; 180; 120; 120; 80; 80" 
+      keyTimes="0; 0.0278; 0.0278; 0.3009; 0.3194; 0.5278; 0.5278; 0.8009; 0.8194; 1"/> 
+    <animate attributename="fill" repeatcount="indefinite" dur="28.8s" 
       values="
-        var(--illus);
-        var(--illus);
-        color-mix(in lab, var(--illus) 83%, var(--illus-label));
-        color-mix(in lab, var(--illus) 67%, var(--illus-label));
-        color-mix(in lab, var(--illus) 50%, var(--illus-label));
-        color-mix(in lab, var(--illus) 33%, var(--illus-label));
-        color-mix(in lab, var(--illus) 17%, var(--illus-label));
-        var(--illus-label);
-        var(--illus-label);"
-      keyTimes="0; 0.3194; 0.3426; 0.3657; 0.3889; 0.4120; 0.4352; 0.4583; 1">
-    </animate>
+	color-mix(in lab, var(--illus) 0%, var(--illus-label)); 
+	color-mix(in lab, var(--illus) 0%, var(--illus-label)); 
+	color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+	color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+	color-mix(in lab, var(--illus) 83%, var(--illus-label)); 
+	color-mix(in lab, var(--illus) 67%, var(--illus-label)); 
+	color-mix(in lab, var(--illus) 50%, var(--illus-label)); 
+	color-mix(in lab, var(--illus) 33%, var(--illus-label)); 
+	color-mix(in lab, var(--illus) 17%, var(--illus-label)); 
+	color-mix(in lab, var(--illus) 0%, var(--illus-label)); 
+	color-mix(in lab, var(--illus) 0%, var(--illus-label))" 
+      keyTimes="0; 0.0278; 0.0278; 0.8472; 0.8704; 0.8935; 0.9167; 0.9398; 0.963; 0.9861; 1"/> 
   </circle>
-  <circle cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
-    <animate attributeName="cx" repeatCount="indefinite" dur="28.8s" begin="-12800ms"
-      values="-20; 250; 250; 760; 760"
-      keyTimes="0; 0.125; 0.2639; 0.5; 1">
-    </animate>
-    <animate attributeName="cy" repeatCount="indefinite" dur="28.8s" begin="-12800ms"
-      values="120; 120; 180; 180"
-      keyTimes="0; 0.2454; 0.2639; 1"></animate>
-  </circle>
-  <circle cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
-    <animate attributeName="cx" repeatCount="indefinite" dur="28.8s" begin="-12000ms"
-      values="-20; 190; 190; 760; 760"
-      keyTimes="0; 0.0972; 0.2361; 0.5; 1">
-    </animate>
-    <animate attributeName="cy" repeatCount="indefinite" dur="28.8s" begin="-12000ms"
-      values="40; 40; 80; 80"
-      keyTimes="0; 0.2176; 0.2361; 1"></animate>
-    <animate attributeName="fill" repeatCount="indefinite" dur="28.8s" begin="-12000ms"
+  <circle id="C3" cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributename="cx" repeatcount="indefinite" dur="28.8s" 
+      values="640; 760; -20; 250; 250; 760; -20; 250; 250; 640" 
+      keyTimes="0; 0.0556; 0.0556; 0.1806; 0.3194; 0.5556; 0.5556; 0.6806; 0.8194; 1"/> 
+    <animate attributename="cy" repeatcount="indefinite" dur="28.8s" 
+      values="-20; -20; 40; 40; 80; 80; 40; 40; -20; -20" 
+      keyTimes="0; 0.0556; 0.0556; 0.3009; 0.3194; 0.5556; 0.5556; 0.8009; 0.8194; 1"/> 
+    <animate attributename="fill" repeatcount="indefinite" dur="28.8s" 
       values="
-        var(--illus);
-        var(--illus);
-        color-mix(in lab, var(--illus) 83%, var(--illus-label));
-        color-mix(in lab, var(--illus) 67%, var(--illus-label));
-        color-mix(in lab, var(--illus) 50%, var(--illus-label));
-        color-mix(in lab, var(--illus) 33%, var(--illus-label));
-        color-mix(in lab, var(--illus) 17%, var(--illus-label));
-        var(--illus-label);
-        var(--illus-label);"
-      keyTimes="0; 0.3194; 0.3426; 0.3657; 0.3889; 0.4120; 0.4352; 0.4583; 1">
-    </animate>
+	color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+	color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+	color-mix(in lab, var(--illus) 83%, var(--illus-label)); 
+	color-mix(in lab, var(--illus) 67%, var(--illus-label)); 
+	color-mix(in lab, var(--illus) 50%, var(--illus-label)); 
+	color-mix(in lab, var(--illus) 33%, var(--illus-label)); 
+	color-mix(in lab, var(--illus) 17%, var(--illus-label)); 
+	color-mix(in lab, var(--illus) 0%, var(--illus-label)); 
+	color-mix(in lab, var(--illus) 0%, var(--illus-label)); 
+	color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+	color-mix(in lab, var(--illus) 100%, var(--illus-label))" 
+      keyTimes="0; 0.375; 0.3981; 0.4213; 0.4444; 0.4676; 0.4907; 0.5139; 0.5556; 0.5556; 1"/> 
   </circle>
-  <circle cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
-    <animate attributeName="cx" repeatCount="indefinite" dur="28.8s" begin="-12000ms"
-      values="-20; 190; 190; 760; 760"
-      keyTimes="0; 0.0972; 0.2361; 0.5; 1">
-    </animate>
-    <animate attributeName="cy" repeatCount="indefinite" dur="28.8s" begin="-12000ms"
-      values="120; 120; 180; 180"
-      keyTimes="0; 0.2176; 0.2361; 1"></animate>
-  </circle>
-  <circle cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
-    <animate attributeName="cx" repeatCount="indefinite" dur="28.8s" begin="-11200ms"
-      values="-20; 130; 130; 760; 760"
-      keyTimes="0; 0.0694; 0.2083; 0.5; 1">
-    </animate>
-    <animate attributeName="cy" repeatCount="indefinite" dur="28.8s" begin="-11200ms"
-      values="40; 40; 80; 80"
-      keyTimes="0; 0.1898; 0.2083; 1"></animate>
-    <animate attributeName="fill" repeatCount="indefinite" dur="28.8s" begin="-11200ms"
+  <circle id="C4" cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributename="cx" repeatcount="indefinite" dur="28.8s" 
+      values="640; 760; -20; 250; 250; 760; -20; 250; 250; 640" 
+      keyTimes="0; 0.0556; 0.0556; 0.1806; 0.3194; 0.5556; 0.5556; 0.6806; 0.8194; 1"/> 
+    <animate attributename="cy" repeatcount="indefinite" dur="28.8s" 
+      values="80; 80; 120; 120; 180; 180; 120; 120; 80; 80" 
+      keyTimes="0; 0.0556; 0.0556; 0.3009; 0.3194; 0.5556; 0.5556; 0.8009; 0.8194; 1"/> 
+    <animate attributename="fill" repeatcount="indefinite" dur="28.8s" 
       values="
-        var(--illus);
-        var(--illus);
-        color-mix(in lab, var(--illus) 83%, var(--illus-label));
-        color-mix(in lab, var(--illus) 67%, var(--illus-label));
-        color-mix(in lab, var(--illus) 50%, var(--illus-label));
-        color-mix(in lab, var(--illus) 33%, var(--illus-label));
-        color-mix(in lab, var(--illus) 17%, var(--illus-label));
-        var(--illus-label);
-        var(--illus-label);"
-      keyTimes="0; 0.3194; 0.3426; 0.3657; 0.3889; 0.4120; 0.4352; 0.4583; 1">
-    </animate>
+        color-mix(in lab, var(--illus) 6.7999999999999%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 0%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 0%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 83%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 67%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 50%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 33%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 17%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 6.7999999999999%, var(--illus-label))" 
+      keyTimes="0; 0.0139; 0.0556; 0.0556; 0.875; 0.8981; 0.9213; 0.9444; 0.9676; 0.9907; 1"/> 
   </circle>
-  <circle cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
-    <animate attributeName="cx" repeatCount="indefinite" dur="28.8s" begin="-11200ms"
-      values="-20; 130; 130; 760; 760"
-      keyTimes="0; 0.0694; 0.2083; 0.5; 1">
-    </animate>
-    <animate attributeName="cy" repeatCount="indefinite" dur="28.8s" begin="-11200ms"
-      values="120; 120; 180; 180"
-      keyTimes="0; 0.1898; 0.2083; 1"></animate>
-  </circle>
-  <circle cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
-    <animate attributeName="cx" repeatCount="indefinite" dur="28.8s" begin="-10400ms"
-      values="-20; 70; 70; 760; 760"
-      keyTimes="0; 0.0417; 0.1806; 0.5; 1">
-    </animate>
-    <animate attributeName="cy" repeatCount="indefinite" dur="28.8s" begin="-10400ms"
-      values="40; 40; 80; 80"
-      keyTimes="0; 0.1620; 0.1806; 1"></animate>
-    <animate attributeName="fill" repeatCount="indefinite" dur="28.8s" begin="-10400ms"
+  <circle id="C5" cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributename="cx" repeatcount="indefinite" dur="28.8s" 
+      values="580; 760; -20; 190; 190; 760; -20; 190; 190; 580" 
+      keyTimes="0; 0.0833; 0.0833; 0.1806; 0.3194; 0.5833; 0.5833; 0.6806; 0.8194; 1"/> 
+    <animate attributename="cy" repeatcount="indefinite" dur="28.8s" 
+      values="-20; -20; 40; 40; 80; 80; 40; 40; -20; -20" 
+      keyTimes="0; 0.0833; 0.0833; 0.3009; 0.3194; 0.5833; 0.5833; 0.8009; 0.8194; 1"/> 
+    <animate attributename="fill" repeatcount="indefinite" dur="28.8s" 
       values="
-        var(--illus);
-        var(--illus);
-        color-mix(in lab, var(--illus) 83%, var(--illus-label));
-        color-mix(in lab, var(--illus) 67%, var(--illus-label));
-        color-mix(in lab, var(--illus) 50%, var(--illus-label));
-        color-mix(in lab, var(--illus) 33%, var(--illus-label));
-        color-mix(in lab, var(--illus) 17%, var(--illus-label));
-        var(--illus-label);
-        var(--illus-label);"
-      keyTimes="0; 0.3194; 0.3426; 0.3657; 0.3889; 0.4120; 0.4352; 0.4583; 1">
-    </animate>
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 83%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 67%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 50%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 33%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 17%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 0%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 0%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label))" 
+      keyTimes="0; 0.4028; 0.4259; 0.4491; 0.4722; 0.4954; 0.5185; 0.5417; 0.5833; 0.5833; 1"/> 
   </circle>
-  <circle cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
-    <animate attributeName="cx" repeatCount="indefinite" dur="28.8s" begin="-10400ms"
-      values="-20; 70; 70; 760; 760"
-      keyTimes="0; 0.0417; 0.1806; 0.5; 1">
-    </animate>
-    <animate attributeName="cy" repeatCount="indefinite" dur="28.8s" begin="-10400ms"
-      values="120; 120; 180; 180"
-      keyTimes="0; 0.1620; 0.1806; 1"></animate>
-  </circle>
-  <circle cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
-    <animate attributeName="cx" repeatCount="indefinite" dur="28.8s" begin="-9600ms"
-      values="-20; 10; 10; 760; 760"
-      keyTimes="0; 0.0139; 0.1528; 0.5; 1">
-    </animate>
-    <animate attributeName="cy" repeatCount="indefinite" dur="28.8s" begin="-9600ms"
-      values="40; 40; 80; 80"
-      keyTimes="0; 0.1343; 0.1528; 1"></animate>
-    <animate attributeName="fill" repeatCount="indefinite" dur="28.8s" begin="-9600ms"
+  <circle id="C6" cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributename="cx" repeatcount="indefinite" dur="28.8s" 
+      values="580; 760; -20; 190; 190; 760; -20; 190; 190; 580" 
+      keyTimes="0; 0.0833; 0.0833; 0.1806; 0.3194; 0.5833; 0.5833; 0.6806; 0.8194; 1"/> 
+    <animate attributename="cy" repeatcount="indefinite" dur="28.8s" 
+      values="80; 80; 120; 120; 180; 180; 120; 120; 80; 80" 
+      keyTimes="0; 0.0833; 0.0833; 0.3009; 0.3194; 0.5833; 0.5833; 0.8009; 0.8194; 1"/> 
+    <animate attributename="fill" repeatcount="indefinite" dur="28.8s" 
       values="
-        var(--illus);
-        var(--illus);
-        color-mix(in lab, var(--illus) 83%, var(--illus-label));
-        color-mix(in lab, var(--illus) 67%, var(--illus-label));
-        color-mix(in lab, var(--illus) 50%, var(--illus-label));
-        color-mix(in lab, var(--illus) 33%, var(--illus-label));
-        color-mix(in lab, var(--illus) 17%, var(--illus-label));
-        var(--illus-label);
-        var(--illus-label);"
-      keyTimes="0; 0.3194; 0.3426; 0.3657; 0.3889; 0.4120; 0.4352; 0.4583; 1">
-    </animate>
+        color-mix(in lab, var(--illus) 29.6%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 17%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 0%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 0%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 83%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 67%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 50%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 33%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 29.6%, var(--illus-label))" 
+      keyTimes="0; 0.0186; 0.0417; 0.0833; 0.0833; 0.9028; 0.9259; 0.9491; 0.9722; 0.9954; 1"/> 
   </circle>
-  <circle cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
-    <animate attributeName="cx" repeatCount="indefinite" dur="28.8s" begin="-9600ms"
-      values="-20; 10; 10; 760; 760"
-      keyTimes="0; 0.0139; 0.1528; 0.5; 1">
-    </animate>
-    <animate attributeName="cy" repeatCount="indefinite" dur="28.8s" begin="-9600ms"
-      values="120; 120; 180; 180"
-      keyTimes="0; 0.1343; 0.1528; 1"></animate>
-  </circle>
-  <circle cx="-20" cy="80" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
-    <animate attributeName="cx" repeatCount="indefinite" dur="28.8s" begin="-8800ms"
-      values="-20; -20; 760; 760"
-      keyTimes="0; 0.1389; 0.5; 1">
-    </animate>
-    <animate attributeName="fill" repeatCount="indefinite" dur="28.8s" begin="-8800ms"
+  <circle id="C7" cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributename="cx" repeatcount="indefinite" dur="28.8s" 
+      values="520; 760; -20; 130; 130; 760; -20; 130; 130; 520" 
+      keyTimes="0; 0.1111; 0.1111; 0.1806; 0.3194; 0.6111; 0.6111; 0.6806; 0.8194; 1"/> 
+    <animate attributename="cy" repeatcount="indefinite" dur="28.8s" 
+      values="-20; -20; 40; 40; 80; 80; 40; 40; -20; -20" 
+      keyTimes="0; 0.1111; 0.1111; 0.3009; 0.3194; 0.6111; 0.6111; 0.8009; 0.8194; 1"/> 
+    <animate attributename="fill" repeatcount="indefinite" dur="28.8s" 
       values="
-        var(--illus);
-        var(--illus);
-        color-mix(in lab, var(--illus) 83%, var(--illus-label));
-        color-mix(in lab, var(--illus) 67%, var(--illus-label));
-        color-mix(in lab, var(--illus) 50%, var(--illus-label));
-        color-mix(in lab, var(--illus) 33%, var(--illus-label));
-        color-mix(in lab, var(--illus) 17%, var(--illus-label));
-        var(--illus-label);
-        var(--illus-label);"
-      keyTimes="0; 0.3194; 0.3426; 0.3657; 0.3889; 0.4120; 0.4352; 0.4583; 1">
-    </animate>
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 83%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 67%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 50%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 33%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 17%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 0%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 0%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label))" 
+      keyTimes="0; 0.4306; 0.4537; 0.4769; 0.5; 0.5231; 0.5463; 0.5694; 0.6111; 0.6111; 1"/> 
   </circle>
-  <circle cx="-20" cy="80" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
-    <animate attributeName="cx" repeatCount="indefinite" dur="28.8s" begin="-8000ms"
-      values="-20; -20; 760; 760"
-      keyTimes="0; 0.1389; 0.5; 1">
-    </animate>
-    <animate attributeName="fill" repeatCount="indefinite" dur="28.8s" begin="-8000ms"
+  <circle id="C8" cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributename="cx" repeatcount="indefinite" dur="28.8s" 
+      values="520; 760; -20; 130; 130; 760; -20; 130; 130; 520" 
+      keyTimes="0; 0.1111; 0.1111; 0.1806; 0.3194; 0.6111; 0.6111; 0.6806; 0.8194; 1"/> 
+    <animate attributename="cy" repeatcount="indefinite" dur="28.8s" 
+      values="80; 80; 120; 120; 180; 180; 120; 120; 80; 80" 
+      keyTimes="0; 0.1111; 0.1111; 0.3009; 0.3194; 0.6111; 0.6111; 0.8009; 0.8194; 1"/> 
+    <animate attributename="fill" repeatcount="indefinite" dur="28.8s" 
       values="
-        var(--illus);
-        var(--illus);
-        color-mix(in lab, var(--illus) 83%, var(--illus-label));
-        color-mix(in lab, var(--illus) 67%, var(--illus-label));
-        color-mix(in lab, var(--illus) 50%, var(--illus-label));
-        color-mix(in lab, var(--illus) 33%, var(--illus-label));
-        color-mix(in lab, var(--illus) 17%, var(--illus-label));
-        var(--illus-label);
-        var(--illus-label);"
-      keyTimes="0; 0.3194; 0.3426; 0.3657; 0.3889; 0.4120; 0.4352; 0.4583; 1">
-    </animate>
+        color-mix(in lab, var(--illus) 50%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 33%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 17%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 0%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 0%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 83%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 67%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 50%, var(--illus-label))" 
+      keyTimes="0; 0.0231; 0.0463; 0.0694; 0.1111; 0.1111; 0.9306; 0.9537; 0.9769; 1"/> 
   </circle>
-  <circle cx="-20" cy="80" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
-    <animate attributeName="cx" repeatCount="indefinite" dur="28.8s" begin="-7200ms"
-      values="-20; -20; 760; 760"
-      keyTimes="0; 0.1389; 0.5; 1">
-    </animate>
-    <animate attributeName="fill" repeatCount="indefinite" dur="28.8s" begin="-7200ms"
+  <circle id="C9" cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributename="cx" repeatcount="indefinite" dur="28.8s" 
+      values="460; 760; -20; 70; 70; 760; -20; 70; 70; 460" 
+      keyTimes="0; 0.1389; 0.1389; 0.1806; 0.3194; 0.6389; 0.6389; 0.6806; 0.8194; 1"/> 
+    <animate attributename="cy" repeatcount="indefinite" dur="28.8s" 
+      values="-20; -20; 40; 40; 80; 80; 40; 40; -20; -20" 
+      keyTimes="0; 0.1389; 0.1389; 0.3009; 0.3194; 0.6389; 0.6389; 0.8009; 0.8194; 1"/> 
+    <animate attributename="fill" repeatcount="indefinite" dur="28.8s" 
       values="
-        var(--illus);
-        var(--illus);
-        color-mix(in lab, var(--illus) 83%, var(--illus-label));
-        color-mix(in lab, var(--illus) 67%, var(--illus-label));
-        color-mix(in lab, var(--illus) 50%, var(--illus-label));
-        color-mix(in lab, var(--illus) 33%, var(--illus-label));
-        color-mix(in lab, var(--illus) 17%, var(--illus-label));
-        var(--illus-label);
-        var(--illus-label);"
-      keyTimes="0; 0.3194; 0.3426; 0.3657; 0.3889; 0.4120; 0.4352; 0.4583; 1">
-    </animate>
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 83%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 67%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 50%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 33%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 17%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 0%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 0%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label))" 
+      keyTimes="0; 0.4583; 0.4815; 0.5046; 0.5278; 0.5509; 0.5741; 0.5972; 0.6389; 0.6389; 1"/> 
   </circle>
-  <circle cx="-20" cy="80" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
-    <animate attributeName="cx" repeatCount="indefinite" dur="28.8s" begin="-6400ms"
-      values="-20; -20; 760; 760"
-      keyTimes="0; 0.1389; 0.5; 1">
-    </animate>
-    <animate attributeName="fill" repeatCount="indefinite" dur="28.8s" begin="-6400ms"
+  <circle id="C10" cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributename="cx" repeatcount="indefinite" dur="28.8s" 
+      values="460; 760; -20; 70; 70; 760; -20; 70; 70; 460" 
+      keyTimes="0; 0.1389; 0.1389; 0.1806; 0.3194; 0.6389; 0.6389; 0.6806; 0.8194; 1"/> 
+    <animate attributename="cy" repeatcount="indefinite" dur="28.8s" 
+      values="80; 80; 120; 120; 180; 180; 120; 120; 80; 80" 
+      keyTimes="0; 0.1389; 0.1389; 0.3009; 0.3194; 0.6389; 0.6389; 0.8009; 0.8194; 1"/> 
+    <animate attributename="fill" repeatcount="indefinite" dur="28.8s" 
       values="
-        var(--illus);
-        var(--illus);
-        color-mix(in lab, var(--illus) 83%, var(--illus-label));
-        color-mix(in lab, var(--illus) 67%, var(--illus-label));
-        color-mix(in lab, var(--illus) 50%, var(--illus-label));
-        color-mix(in lab, var(--illus) 33%, var(--illus-label));
-        color-mix(in lab, var(--illus) 17%, var(--illus-label));
-        var(--illus-label);
-        var(--illus-label);"
-      keyTimes="0; 0.3194; 0.3426; 0.3657; 0.3889; 0.4120; 0.4352; 0.4583; 1">
-    </animate>
+        color-mix(in lab, var(--illus) 70.2000000000001%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 67%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 50%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 33%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 17%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 0%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 0%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 83%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 70.2000000000001%, var(--illus-label))" 
+      keyTimes="0; 0.0046; 0.0278; 0.0509; 0.0741; 0.0972; 0.1389; 0.1389; 0.9583; 0.9815; 1"/> 
   </circle>
-  <circle cx="-20" cy="80" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
-    <animate attributeName="cx" repeatCount="indefinite" dur="28.8s" begin="-5600ms"
-      values="-20; -20; 760; 760"
-      keyTimes="0; 0.1389; 0.5; 1">
-    </animate>
-    <animate attributeName="fill" repeatCount="indefinite" dur="28.8s" begin="-5600ms"
+  <circle id="C11" cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributename="cx" repeatcount="indefinite" dur="28.8s" 
+      values="400; 760; -20; 10; 10; 760; -20; 10; 10; 400" 
+      keyTimes="0; 0.1667; 0.1667; 0.1806; 0.3194; 0.6667; 0.6667; 0.6806; 0.8194; 1"/> 
+    <animate attributename="cy" repeatcount="indefinite" dur="28.8s" 
+      values="-20; -20; 40; 40; 80; 80; 40; 40; -20; -20" 
+      keyTimes="0; 0.1667; 0.1667; 0.3009; 0.3194; 0.6667; 0.6667; 0.8009; 0.8194; 1"/> 
+    <animate attributename="fill" repeatcount="indefinite" dur="28.8s" 
       values="
-        var(--illus);
-        var(--illus);
-        color-mix(in lab, var(--illus) 83%, var(--illus-label));
-        color-mix(in lab, var(--illus) 67%, var(--illus-label));
-        color-mix(in lab, var(--illus) 50%, var(--illus-label));
-        color-mix(in lab, var(--illus) 33%, var(--illus-label));
-        color-mix(in lab, var(--illus) 17%, var(--illus-label));
-        var(--illus-label);
-        var(--illus-label);"
-      keyTimes="0; 0.3194; 0.3426; 0.3657; 0.3889; 0.4120; 0.4352; 0.4583; 1">
-    </animate>
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 83%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 67%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 50%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 33%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 17%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 0%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 0%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label))" 
+      keyTimes="0; 0.4861; 0.5093; 0.5324; 0.5556; 0.5787; 0.6019; 0.625; 0.6667; 0.6667; 1"/> 
   </circle>
-  <circle cx="-20" cy="80" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
-    <animate attributeName="cx" repeatCount="indefinite" dur="28.8s" begin="-4800ms"
-      values="-20; -20; 760; 760"
-      keyTimes="0; 0.1389; 0.5; 1">
-    </animate>
-    <animate attributeName="fill" repeatCount="indefinite" dur="28.8s" begin="-4800ms"
+  <circle id="C12" cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributename="cx" repeatcount="indefinite" dur="28.8s" 
+      values="400; 760; -20; 10; 10; 760; -20; 10; 10; 400" 
+      keyTimes="0; 0.1667; 0.1667; 0.1806; 0.3194; 0.6667; 0.6667; 0.6806; 0.8194; 1"/> 
+    <animate attributename="cy" repeatcount="indefinite" dur="28.8s" 
+      values="80; 80; 120; 120; 180; 180; 120; 120; 80; 80" 
+      keyTimes="0; 0.1667; 0.1667; 0.3009; 0.3194; 0.6667; 0.6667; 0.8009; 0.8194; 1"/> 
+    <animate attributename="fill" repeatcount="indefinite" dur="28.8s" 
       values="
-        var(--illus);
-        var(--illus);
-        color-mix(in lab, var(--illus) 83%, var(--illus-label));
-        color-mix(in lab, var(--illus) 67%, var(--illus-label));
-        color-mix(in lab, var(--illus) 50%, var(--illus-label));
-        color-mix(in lab, var(--illus) 33%, var(--illus-label));
-        color-mix(in lab, var(--illus) 17%, var(--illus-label));
-        var(--illus-label);
-        var(--illus-label);"
-      keyTimes="0; 0.3194; 0.3426; 0.3657; 0.3889; 0.4120; 0.4352; 0.4583; 1">
-    </animate>
+        color-mix(in lab, var(--illus) 89.8%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 83%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 67%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 50%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 33%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 17%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 0%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 0%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 89.8%, var(--illus-label))" 
+      keyTimes="0; 0.0093; 0.0324; 0.0556; 0.0787; 0.1019; 0.125; 0.1667; 0.1667; 0.9861; 1"/> 
   </circle>
-<!-- -->
+  <circle id="C13" cx="-20" cy="80" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributename="cx" repeatcount="indefinite" dur="28.8s" 
+      values="340; 760; -20; -20; 760; -20; -20; 340" 
+      keyTimes="0; 0.1944; 0.1944; 0.3333; 0.6944; 0.6944; 0.8333; 1"/> 
+    <animate attributename="fill" repeatcount="indefinite" dur="28.8s" 
+      values="
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 83%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 67%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 50%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 33%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 17%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 0%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 0%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 83%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 67%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 50%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 33%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 17%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 0%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 0%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label))" 
+      keyTimes="0; 0.0139; 0.037; 0.0602; 0.0833; 0.1065; 0.1296; 0.1528; 0.1944; 0.1944; 0.5139; 0.537; 0.5602; 0.5833; 0.6065; 0.6296; 0.6528; 0.6944; 0.6944; 1"/> 
+  </circle>
+  <circle id="C14" cx="-20" cy="80" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributename="cx" repeatcount="indefinite" dur="28.8s" 
+      values="280; 760; -20; -20; 760; -20; -20; 280" 
+      keyTimes="0; 0.2222; 0.2222; 0.3611; 0.7222; 0.7222; 0.8611; 1"/> 
+    <animate attributename="fill" repeatcount="indefinite" dur="28.8s" 
+      values="
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 83%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 67%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 50%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 33%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 17%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 0%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 0%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 83%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 67%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 50%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 33%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 17%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 0%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 0%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label))" 
+      keyTimes="0; 0.0417; 0.0648; 0.088; 0.1111; 0.1343; 0.1574; 0.1806; 0.2222; 0.2222; 0.5417; 0.5648; 0.588; 0.6111; 0.6343; 0.6574; 0.6806; 0.7222; 0.7222; 1"/> 
+  </circle>
+  <circle id="C15" cx="-20" cy="80" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributename="cx" repeatcount="indefinite" dur="28.8s" 
+      values="220; 760; -20; -20; 760; -20; -20; 220" 
+      keyTimes="0; 0.25; 0.25; 0.3889; 0.75; 0.75; 0.8889; 1"/> 
+    <animate attributename="fill" repeatcount="indefinite" dur="28.8s" 
+      values="
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 83%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 67%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 50%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 33%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 17%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 0%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 0%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 83%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 67%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 50%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 33%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 17%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 0%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 0%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label))" 
+      keyTimes="0; 0.0694; 0.0926; 0.1157; 0.1389; 0.162; 0.1852; 0.2083; 0.25; 0.25; 0.5694; 0.5926; 0.6157; 0.6389; 0.662; 0.6852; 0.7083; 0.75; 0.75; 1"/> 
+  </circle>
+  <circle id="C16" cx="-20" cy="80" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributename="cx" repeatcount="indefinite" dur="28.8s" 
+      values="160; 760; -20; -20; 760; -20; -20; 160" 
+      keyTimes="0; 0.2778; 0.2778; 0.4167; 0.7778; 0.7778; 0.9167; 1"/> 
+    <animate attributename="fill" repeatcount="indefinite" dur="28.8s" 
+      values="
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 83%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 67%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 50%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 33%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 17%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 0%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 0%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 83%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 67%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 50%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 33%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 17%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 0%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 0%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label))" 
+      keyTimes="0; 0.0972; 0.1204; 0.1435; 0.1667; 0.1898; 0.213; 0.2361; 0.2778; 0.2778; 0.5972; 0.6204; 0.6435; 0.6667; 0.6898; 0.713; 0.7361; 0.7778; 0.7778; 1"/> 
+  </circle>
+  <circle id="C17" cx="-20" cy="80" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributename="cx" repeatcount="indefinite" dur="28.8s" 
+      values="100; 760; -20; -20; 760; -20; -20; 100" 
+      keyTimes="0; 0.3056; 0.3056; 0.4444; 0.8056; 0.8056; 0.9444; 1"/> 
+    <animate attributename="fill" repeatcount="indefinite" dur="28.8s" 
+      values="
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 83%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 67%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 50%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 33%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 17%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 0%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 0%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 83%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 67%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 50%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 33%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 17%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 0%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 0%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label))" 
+      keyTimes="0; 0.125; 0.1481; 0.1713; 0.1944; 0.2176; 0.2407; 0.2639; 0.3056; 0.3056; 0.625; 0.6481; 0.6713; 0.6944; 0.7176; 0.7407; 0.7639; 0.8056; 0.8056; 1"/> 
+  </circle>
+  <circle id="C18" cx="-20" cy="80" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributename="cx" repeatcount="indefinite" dur="28.8s" 
+      values="40; 760; -20; -20; 760; -20; -20; 40" 
+      keyTimes="0; 0.3333; 0.3333; 0.4722; 0.8333; 0.8333; 0.9722; 1"/> 
+    <animate attributename="fill" repeatcount="indefinite" dur="28.8s" 
+      values="
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 83%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 67%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 50%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 33%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 17%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 0%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 0%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 83%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 67%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 50%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 33%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 17%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 0%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 0%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label)); 
+        color-mix(in lab, var(--illus) 100%, var(--illus-label))" 
+      keyTimes="0; 0.1528; 0.1759; 0.1991; 0.2222; 0.2454; 0.2685; 0.2917; 0.3333; 0.3333; 0.6528; 0.6759; 0.6991; 0.7222; 0.7454; 0.7685; 0.7917; 0.8333; 0.8333; 1"/> 
+  </circle>
+<!--WWWWWWWWWWWWWWW>
   <circle cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
     <animate attributeName="cx" repeatCount="indefinite" dur="28.8s" begin="800ms"
       values="-20; 310; 310; 760; 760"
@@ -1016,7 +1157,7 @@ from the correct branch in the now empty processor's pipeline.
         var(--illus-label);"
       keyTimes="0; 0.3194; 0.3426; 0.3657; 0.3889; 0.4120; 0.4352; 0.4583; 1">
     </animate>
-  </circle>
+  </circle-->
   <text x="520" y="35" fill="var(--text)" text-anchor="middle" font-size="large" font-weight="bold">CPU</text>
   <rect x="370" y="5" width="300" height="140" stroke="var(--muted)" stroke-width="5" fill="none"/>
 </svg>
@@ -1763,6 +1904,724 @@ Of course, when we guess wrong, the cost is more, instead. The roll-back is very
 fast, but nowadays processing pipelines are several times longer than they used
 to be, and once all instructions of the wrong branch have been rolled back the
 pipeline needs refilling as before.
+
+<svg width="100%">
+  <line x1="-20" y1="80" x2="760" y2="80" stroke="var(--text)">
+    <animate attributeName="x1" repeatCount="indefinite" dur="11.2s" begin="0ms"
+      values="-20; 370; 370; -20; -20" keyTimes="0; 0.4643; 0.8929; 0.8929; 1"/> 
+  </line>
+  <line x1="-20" y1="40" x2="-20" y2="40" stroke="var(--text)">
+    <animate attributeName="x2" repeatCount="indefinite" dur="11.2s" begin="-10400ms"
+      values="-20; 310; 310; -20; -20" keyTimes="0; 0.3929; 0.8077; 0.8077; 1"/> 
+    <animate attributeName="y1" repeatCount="indefinite" dur="22.4s" begin="800ms"
+      values="40; 40; 80; 40; 40; -20; -20"
+      keyTimes="0; 0.3782; 0.4038; 0.4038; 0.8782; 0.9038; 1"/>
+    <animate attributeName="y2" repeatCount="indefinite" dur="22.4s" begin="800ms"
+      values="40; 40; 80; 40; 40; -20; -20"
+      keyTimes="0; 0.3782; 0.4038; 0.4038; 0.8782; 0.9038; 1"/>
+    <animate attributeName="stroke-opacity" repeatCount="indefinite" dur="22.4s" begin="800ms"
+      values="1; 1; 0; 1; 1" keyTimes="0; 0.8988; 0.845; 0.9038; 1"/>
+  </line>
+  <line x1="-20" y1="40" x2="-20" y2="80" stroke="var(--text)">
+    <animate attributeName="x1" repeatCount="indefinite" dur="20.8s" begin="800ms"
+      values="-20; 310; 310; -20; -20; 310; 310; -20; -20"
+      keyTimes="0; 0.2115; 0.4038; 0.4038; 0.5; 0.7115; 0.8782; 0.8782; 1"/>
+    <animate attributeName="x2" repeatCount="indefinite" dur="20.8s" begin="0ms"
+      values="-20; 370; 370; -20; -20; 370; 370; -20; -20"
+      keyTimes="0; 0.25; 0.4423; 0.4423; 0.5; 0.75; 0.9167; 0.9167; 1"/> 
+    <animate attributeName="y1" repeatCount="indefinite" dur="20.8s" begin="800ms"
+      values="40; 40; 80; 40; 40; -20; 40; 40"
+      keyTimes="0; 0.3782; 0.4038; 0.4038; 0.8782; 0.9038; 0.9038; 1"/>
+  </line>
+  <line x1="-20" y1="120" x2="-20" y2="120" stroke="var(--text)">
+    <animate attributeName="x2" repeatCount="indefinite" dur="10.4s" begin="800ms"
+      values="-20; 310; 310; -20; -20" keyTimes="0; 0.4231; 0.8077; 0.8077; 1"/> 
+    <animate attributeName="y1" repeatCount="indefinite" dur="20.8s" begin="-9600ms"
+      values="120; 120; 80; 120; 120; 180; 180"
+      keyTimes="0; 0.3782; 0.4038; 0.4038; 0.8782; 0.9038; 1"/>
+    <animate attributeName="y2" repeatCount="indefinite" dur="20.8s" begin="-9600ms"
+      values="120; 120; 80; 120; 120; 180; 180"
+      keyTimes="0; 0.3782; 0.4038; 0.4038; 0.8782; 0.9038; 1"/>
+    <animate attributeName="stroke-opacity" repeatCount="indefinite" dur="20.8s" begin="-9600ms"
+      values="1; 1; 0; 1; 1" keyTimes="0; 0.8988; 0.845; 0.9038; 1"/>
+  </line>
+  <line x1="-20" y1="120" x2="-20" y2="80" stroke="var(--text)">
+    <animate attributeName="x1" repeatCount="indefinite" dur="20.8s" begin="-9600ms"
+      values="-20; 310; 310; -20; -20; 310; 310; -20; -20"
+      keyTimes="0; 0.2115; 0.4038; 0.4038; 0.5; 0.7115; 0.8782; 0.8782; 1"/>
+    <animate attributeName="x2" repeatCount="indefinite" dur="20.8s" begin="-10400ms"
+      values="-20; 370; 370; -20; -20; 370; 370; -20; -20"
+      keyTimes="0; 0.25; 0.4423; 0.4423; 0.5; 0.75; 0.9167; 0.9167; 1"/> 
+    <animate attributeName="y1" repeatCount="indefinite" dur="20.8s" begin="-9600ms"
+      values="120; 120; 80; 120; 120; 180; 120; 120"
+      keyTimes="0; 0.3782; 0.4038; 0.4038; 0.8782; 0.9038; 0.9038; 1"/>
+  </line>
+  <defs>
+    <rect id="cond" x="-14" y="-14" width="28" height="28" transform="rotate(45)" />
+  </defs>
+  <use href="#cond" x="-20" y="80" stroke-width="1.5" stroke="var(--aside-label)" fill="var(--aside)">
+    <animate attributeName="x" repeatCount="indefinite" dur="11.2s" begin="0ms"
+      values="-20; 760; 760" keyTimes="0; 0.9286; 1"></animate>
+    <animate attributeName="fill" repeatCount="indefinite" dur="11.2s" begin="0ms"
+      values="
+        var(--aside);
+        var(--aside);
+        color-mix(in lab, var(--aside) 83%, var(--aside-label));
+        color-mix(in lab, var(--aside) 67%, var(--aside-label));
+        color-mix(in lab, var(--aside) 50%, var(--aside-label));
+        color-mix(in lab, var(--aside) 33%, var(--aside-label));
+        color-mix(in lab, var(--aside) 17%, var(--aside-label));
+        var(--aside-label);
+        var(--aside-label)"
+      keyTimes="
+        0; 0.4643; 0.5238; 0.5833; 0.6429; 0.7024; 0.7619; 0.8214; 1">
+    </animate>
+  </use>
+  <circle cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributeName="cx" repeatCount="indefinite" dur="22.4s" begin="-10400ms"
+      values="-20; 640; 640; 610; 610"
+      keyTimes="0; 0.3929; 0.4029; 0.4129; 1">
+    </animate>
+    <animate attributeName="cy" repeatCount="indefinite" dur="22.4s" begin="-10400ms"
+      values="40; 40; 80; 80"
+      keyTimes="0; 0.1964; 0.2321; 1"></animate>
+    <animate attributeName="fill" repeatCount="indefinite" dur="22.4s" begin="-10400ms"
+      values="
+        var(--illus);
+        var(--illus);
+        color-mix(in lab, var(--illus) 83%, var(--illus-label));
+        color-mix(in lab, var(--illus) 67%, var(--illus-label));
+        color-mix(in lab, var(--illus) 50%, var(--illus-label));
+        color-mix(in lab, var(--illus) 33%, var(--illus-label));
+        color-mix(in lab, var(--illus) 17%, var(--illus-label));
+        color-mix(in lab, var(--illus) 15%, var(--illus-label));
+        color-mix(in lab, var(--illus) 15%, var(--illus-label));
+        var(--illus);
+        var(--illus);"
+      keyTimes="0; 0.2321; 0.2619; 0.2917; 0.3214; 0.3512; 0.3810; 0.3929; 0.4029; 0.4129; 1">
+    </animate>
+    <animate attributeName="stroke-opacity" repeatCount="indefinite" dur="22.4s" begin="-10400ms"
+      values="1; 1; 0; 0" keyTimes="0; 0.4029; 0.4129; 1"/>
+    <animate attributeName="fill-opacity" repeatCount="indefinite" dur="22.4s" begin="-10400ms"
+      values="1; 1; 0; 0" keyTimes="0; 0.4029; 0.4129; 1"/>
+  </circle>
+  <circle cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributeName="cx" repeatCount="indefinite" dur="20.8s" begin="-9600ms"
+      values="-20; 310; 310; 760; 760"
+      keyTimes="0; 0.2115; 0.4038; 0.6923; 1">
+    </animate>
+    <animate attributeName="cy" repeatCount="indefinite" dur="20.8s" begin="-9600ms"
+      values="120; 120; 180; 180"
+      keyTimes="0; 0.3782; 0.4038; 1"></animate>
+  </circle>
+  <circle cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributeName="cx" repeatCount="indefinite" dur="22.4s" begin="-9600ms"
+      values="-20; 580; 580; 550; 550"
+      keyTimes="0; 0.3571; 0.3771; 0.3871; 1">
+    </animate>
+    <animate attributeName="cy" repeatCount="indefinite" dur="22.4s" begin="-9600ms"
+      values="40; 40; 80; 80"
+      keyTimes="0; 0.1964; 0.2321; 1"></animate>
+    <animate attributeName="fill" repeatCount="indefinite" dur="22.4s" begin="-9600ms"
+      values="
+        var(--illus);
+        var(--illus);
+        color-mix(in lab, var(--illus) 83%, var(--illus-label));
+        color-mix(in lab, var(--illus) 67%, var(--illus-label));
+        color-mix(in lab, var(--illus) 50%, var(--illus-label));
+        color-mix(in lab, var(--illus) 33%, var(--illus-label));
+        color-mix(in lab, var(--illus) 31%, var(--illus-label));
+        color-mix(in lab, var(--illus) 31%, var(--illus-label));
+        var(--illus);
+        var(--illus);"
+      keyTimes="0; 0.2321; 0.2619; 0.2917; 0.3214; 0.3512; 0.3571; 0.3771; 0.3871; 1">
+    </animate>
+    <animate attributeName="stroke-opacity" repeatCount="indefinite" dur="22.4s" begin="-9600ms"
+      values="1; 1; 0; 0" keyTimes="0; 0.3771; 0.3871; 1"/>
+    <animate attributeName="fill-opacity" repeatCount="indefinite" dur="22.4s" begin="-9600ms"
+      values="1; 1; 0; 0" keyTimes="0; 0.3771; 0.3871; 1"/>
+  </circle>
+  <!--circle cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributeName="cx" repeatCount="indefinite" dur="20.8s" begin="-8800ms"
+      values="-20; 250; 250; 760; 760"
+      keyTimes="0; 0.1731; 0.3654; 0.6923; 1">
+    </animate>
+    <animate attributeName="cy" repeatCount="indefinite" dur="20.8s" begin="-8800ms"
+      values="120; 120; 180; 180"
+      keyTimes="0; 0.3397; 0.3654; 1"></animate>
+  </circle>
+  <circle cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributeName="cx" repeatCount="indefinite" dur="20.8s" begin="-8000ms"
+      values="-20; 760; 760"
+      keyTimes="0; 0.5; 1">
+    </animate>
+    <animate attributeName="cy" repeatCount="indefinite" dur="20.8s" begin="-8000ms"
+      values="40; 40; 80; 80"
+      keyTimes="0; 0.2115; 0.25; 1"></animate>
+    <animate attributeName="fill" repeatCount="indefinite" dur="20.8s" begin="-8000ms"
+      values="
+        var(--illus);
+        var(--illus);
+        color-mix(in lab, var(--illus) 83%, var(--illus-label));
+        color-mix(in lab, var(--illus) 67%, var(--illus-label));
+        color-mix(in lab, var(--illus) 50%, var(--illus-label));
+        color-mix(in lab, var(--illus) 33%, var(--illus-label));
+        color-mix(in lab, var(--illus) 17%, var(--illus-label));
+        var(--illus-label);
+        var(--illus-label);"
+      keyTimes="0; 0.25; 0.2821; 0.3141; 0.3462; 0.3782; 0.4103; 0.4423; 1">
+    </animate>
+  </circle>
+  <circle cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributeName="cx" repeatCount="indefinite" dur="20.8s" begin="-8000ms"
+      values="-20; 190; 190; 760; 760"
+      keyTimes="0; 0.1346; 0.3269; 0.6923; 1">
+    </animate>
+    <animate attributeName="cy" repeatCount="indefinite" dur="20.8s" begin="-8000ms"
+      values="120; 120; 180; 180"
+      keyTimes="0; 0.3013; 0.3269; 1"></animate>
+  </circle>
+  <circle cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributeName="cx" repeatCount="indefinite" dur="20.8s" begin="-7200ms"
+      values="-20; 760; 760"
+      keyTimes="0; 0.5; 1">
+    </animate>
+    <animate attributeName="cy" repeatCount="indefinite" dur="20.8s" begin="-7200ms"
+      values="40; 40; 80; 80"
+      keyTimes="0; 0.2115; 0.25; 1"></animate>
+    <animate attributeName="fill" repeatCount="indefinite" dur="20.8s" begin="-7200ms"
+      values="
+        var(--illus);
+        var(--illus);
+        color-mix(in lab, var(--illus) 83%, var(--illus-label));
+        color-mix(in lab, var(--illus) 67%, var(--illus-label));
+        color-mix(in lab, var(--illus) 50%, var(--illus-label));
+        color-mix(in lab, var(--illus) 33%, var(--illus-label));
+        color-mix(in lab, var(--illus) 17%, var(--illus-label));
+        var(--illus-label);
+        var(--illus-label);"
+      keyTimes="0; 0.25; 0.2821; 0.3141; 0.3462; 0.3782; 0.4103; 0.4423; 1">
+    </animate>
+  </circle>
+  <circle cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributeName="cx" repeatCount="indefinite" dur="20.8s" begin="-7200ms"
+      values="-20; 130; 130; 760; 760"
+      keyTimes="0; 0.0962; 0.2885; 0.6923; 1">
+    </animate>
+    <animate attributeName="cy" repeatCount="indefinite" dur="20.8s" begin="-7200ms"
+      values="120; 120; 180; 180"
+      keyTimes="0; 0.2628; 0.2885; 1"></animate>
+  </circle>
+  <circle cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributeName="cx" repeatCount="indefinite" dur="20.8s" begin="-6400ms"
+      values="-20; 760; 760"
+      keyTimes="0; 0.5; 1">
+    </animate>
+    <animate attributeName="cy" repeatCount="indefinite" dur="20.8s" begin="-6400ms"
+      values="40; 40; 80; 80"
+      keyTimes="0; 0.2115; 0.25; 1"></animate>
+    <animate attributeName="fill" repeatCount="indefinite" dur="20.8s" begin="-6400ms"
+      values="
+        var(--illus);
+        var(--illus);
+        color-mix(in lab, var(--illus) 83%, var(--illus-label));
+        color-mix(in lab, var(--illus) 67%, var(--illus-label));
+        color-mix(in lab, var(--illus) 50%, var(--illus-label));
+        color-mix(in lab, var(--illus) 33%, var(--illus-label));
+        color-mix(in lab, var(--illus) 17%, var(--illus-label));
+        var(--illus-label);
+        var(--illus-label);"
+      keyTimes="0; 0.25; 0.2821; 0.3141; 0.3462; 0.3782; 0.4103; 0.4423; 1">
+    </animate>
+  </circle>
+  <circle cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributeName="cx" repeatCount="indefinite" dur="20.8s" begin="-6400ms"
+      values="-20; 70; 70; 760; 760"
+      keyTimes="0; 0.0577; 0.25; 0.6923; 1">
+    </animate>
+    <animate attributeName="cy" repeatCount="indefinite" dur="20.8s" begin="-6400ms"
+      values="120; 120; 180; 180"
+      keyTimes="0; 0.2244; 0.25; 1"></animate>
+  </circle>
+  <circle cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributeName="cx" repeatCount="indefinite" dur="20.8s" begin="-5600ms"
+      values="-20; 760; 760"
+      keyTimes="0; 0.5; 1">
+    </animate>
+    <animate attributeName="cy" repeatCount="indefinite" dur="20.8s" begin="-5600ms"
+      values="40; 40; 80; 80"
+      keyTimes="0; 0.1859; 0.2115; 1"></animate>
+    <animate attributeName="fill" repeatCount="indefinite" dur="20.8s" begin="-5600ms"
+      values="
+        var(--illus);
+        var(--illus);
+        color-mix(in lab, var(--illus) 83%, var(--illus-label));
+        color-mix(in lab, var(--illus) 67%, var(--illus-label));
+        color-mix(in lab, var(--illus) 50%, var(--illus-label));
+        color-mix(in lab, var(--illus) 33%, var(--illus-label));
+        color-mix(in lab, var(--illus) 17%, var(--illus-label));
+        var(--illus-label);
+        var(--illus-label);"
+      keyTimes="0; 0.25; 0.2821; 0.3141; 0.3462; 0.3782; 0.4103; 0.4423; 1">
+    </animate>
+  </circle>
+  <circle cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributeName="cx" repeatCount="indefinite" dur="20.8s" begin="-5600ms"
+      values="-20; 10; 10; 760; 760"
+      keyTimes="0; 0.0192; 0.2115; 0.6923; 1">
+    </animate>
+    <animate attributeName="cy" repeatCount="indefinite" dur="20.8s" begin="-5600ms"
+      values="120; 120; 180; 180"
+      keyTimes="0; 0.1854; 0.2115; 1"></animate>
+  </circle>
+  <circle cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributeName="cx" repeatCount="indefinite" dur="20.8s" begin="-4800ms"
+      values="-20; 760; 760"
+      keyTimes="0; 0.5; 1">
+    </animate>
+    <animate attributeName="cy" repeatCount="indefinite" dur="20.8s" begin="-4800ms"
+      values="40; 40; 80; 80"
+      keyTimes="0; 0.1474; 0.1731; 1"></animate>
+    <animate attributeName="fill" repeatCount="indefinite" dur="20.8s" begin="-4800ms"
+      values="
+        var(--illus);
+        var(--illus);
+        color-mix(in lab, var(--illus) 83%, var(--illus-label));
+        color-mix(in lab, var(--illus) 67%, var(--illus-label));
+        color-mix(in lab, var(--illus) 50%, var(--illus-label));
+        color-mix(in lab, var(--illus) 33%, var(--illus-label));
+        color-mix(in lab, var(--illus) 17%, var(--illus-label));
+        var(--illus-label);
+        var(--illus-label);"
+      keyTimes="0; 0.25; 0.2821; 0.3141; 0.3462; 0.3782; 0.4103; 0.4423; 1">
+    </animate>
+  </circle>
+  <circle cx="-20" cy="80" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributeName="cx" repeatCount="indefinite" dur="20.8s" begin="-4000ms"
+      values="-20; 760; 760"
+      keyTimes="0; 0.5; 1">
+    </animate>
+    <animate attributeName="cy" repeatCount="indefinite" dur="20.8s" begin="-4000ms"
+      values="40; 40; 80; 80"
+      keyTimes="0; 0.1090; 0.1346; 1"></animate>
+    <animate attributeName="fill" repeatCount="indefinite" dur="20.8s" begin="-4000ms"
+      values="
+        var(--illus);
+        var(--illus);
+        color-mix(in lab, var(--illus) 83%, var(--illus-label));
+        color-mix(in lab, var(--illus) 67%, var(--illus-label));
+        color-mix(in lab, var(--illus) 50%, var(--illus-label));
+        color-mix(in lab, var(--illus) 33%, var(--illus-label));
+        color-mix(in lab, var(--illus) 17%, var(--illus-label));
+        var(--illus-label);
+        var(--illus-label);"
+      keyTimes="0; 0.25; 0.2821; 0.3141; 0.3462; 0.3782; 0.4103; 0.4423; 1">
+    </animate>
+  </circle>
+  <circle cx="-20" cy="80" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributeName="cx" repeatCount="indefinite" dur="20.8s" begin="-3200ms"
+      values="-20; 760; 760"
+      keyTimes="0; 0.5; 1">
+    </animate>
+    <animate attributeName="cy" repeatCount="indefinite" dur="20.8s" begin="-3200ms"
+      values="40; 40; 80; 80"
+      keyTimes="0; 0.0705; 0.0962; 1"></animate>
+    <animate attributeName="fill" repeatCount="indefinite" dur="20.8s" begin="-3200ms"
+      values="
+        var(--illus);
+        var(--illus);
+        color-mix(in lab, var(--illus) 83%, var(--illus-label));
+        color-mix(in lab, var(--illus) 67%, var(--illus-label));
+        color-mix(in lab, var(--illus) 50%, var(--illus-label));
+        color-mix(in lab, var(--illus) 33%, var(--illus-label));
+        color-mix(in lab, var(--illus) 17%, var(--illus-label));
+        var(--illus-label);
+        var(--illus-label);"
+      keyTimes="0; 0.25; 0.2821; 0.3141; 0.3462; 0.3782; 0.4103; 0.4423; 1">
+    </animate>
+  </circle>
+  <circle cx="-20" cy="80" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributeName="cx" repeatCount="indefinite" dur="20.8s" begin="-2400ms"
+      values="-20; 760; 760"
+      keyTimes="0; 0.5; 1">
+    </animate>
+    <animate attributeName="cy" repeatCount="indefinite" dur="20.8s" begin="-2400ms"
+      values="40; 40; 80; 80"
+      keyTimes="0; 0.0321; 0.0577; 1"></animate>
+    <animate attributeName="fill" repeatCount="indefinite" dur="20.8s" begin="-2400ms"
+      values="
+        var(--illus);
+        var(--illus);
+        color-mix(in lab, var(--illus) 83%, var(--illus-label));
+        color-mix(in lab, var(--illus) 67%, var(--illus-label));
+        color-mix(in lab, var(--illus) 50%, var(--illus-label));
+        color-mix(in lab, var(--illus) 33%, var(--illus-label));
+        color-mix(in lab, var(--illus) 17%, var(--illus-label));
+        var(--illus-label);
+        var(--illus-label);"
+      keyTimes="0; 0.25; 0.2821; 0.3141; 0.3462; 0.3782; 0.4103; 0.4423; 1">
+    </animate>
+  </circle>
+  <circle cx="-20" cy="80" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributeName="cx" repeatCount="indefinite" dur="20.8s" begin="-1600ms"
+      values="-20; 760; 760"
+      keyTimes="0; 0.5; 1">
+    </animate>
+    <animate attributeName="cy" repeatCount="indefinite" dur="20.8s" begin="-1600ms"
+      values="50; 80; 80"
+      keyTimes="0; 0.0192; 1"></animate>
+    <animate attributeName="fill" repeatCount="indefinite" dur="20.8s" begin="-1600ms"
+      values="
+        var(--illus);
+        var(--illus);
+        color-mix(in lab, var(--illus) 83%, var(--illus-label));
+        color-mix(in lab, var(--illus) 67%, var(--illus-label));
+        color-mix(in lab, var(--illus) 50%, var(--illus-label));
+        color-mix(in lab, var(--illus) 33%, var(--illus-label));
+        color-mix(in lab, var(--illus) 17%, var(--illus-label));
+        var(--illus-label);
+        var(--illus-label);"
+      keyTimes="0; 0.25; 0.2821; 0.3141; 0.3462; 0.3782; 0.4103; 0.4423; 1">
+    </animate>
+  </circle>
+  <circle cx="-20" cy="80" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributeName="cx" repeatCount="indefinite" dur="20.8s" begin="-800ms"
+      values="-20; 760; 760"
+      keyTimes="0; 0.5; 1">
+    </animate>
+    <animate attributeName="fill" repeatCount="indefinite" dur="20.8s" begin="-800ms"
+      values="
+        var(--illus);
+        var(--illus);
+        color-mix(in lab, var(--illus) 83%, var(--illus-label));
+        color-mix(in lab, var(--illus) 67%, var(--illus-label));
+        color-mix(in lab, var(--illus) 50%, var(--illus-label));
+        color-mix(in lab, var(--illus) 33%, var(--illus-label));
+        color-mix(in lab, var(--illus) 17%, var(--illus-label));
+        var(--illus-label);
+        var(--illus-label);"
+      keyTimes="0; 0.25; 0.2821; 0.3141; 0.3462; 0.3782; 0.4103; 0.4423; 1">
+    </animate>
+  </circle>
+<:!-- --:>
+  <circle cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributeName="cx" repeatCount="indefinite" dur="20.8s" begin="800ms"
+      values="-20; 760; 760"
+      keyTimes="0; 0.5; 1">
+    </animate>
+    <animate attributeName="cy" repeatCount="indefinite" dur="20.8s" begin="800ms"
+      values="120; 120; 80; 80"
+      keyTimes="0; 0.2115; 0.25; 1"></animate>
+    <animate attributeName="fill" repeatCount="indefinite" dur="20.8s" begin="800ms"
+      values="
+        var(--illus);
+        var(--illus);
+        color-mix(in lab, var(--illus) 83%, var(--illus-label));
+        color-mix(in lab, var(--illus) 67%, var(--illus-label));
+        color-mix(in lab, var(--illus) 50%, var(--illus-label));
+        color-mix(in lab, var(--illus) 33%, var(--illus-label));
+        color-mix(in lab, var(--illus) 17%, var(--illus-label));
+        var(--illus-label);
+        var(--illus-label);"
+      keyTimes="0; 0.25; 0.2821; 0.3141; 0.3462; 0.3782; 0.4103; 0.4423; 1">
+    </animate>
+  </circle>
+  <circle cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributeName="cx" repeatCount="indefinite" dur="20.8s" begin="800ms"
+      values="-20; 310; 310; 760; 760"
+      keyTimes="0; 0.2115; 0.4038; 0.6923; 1">
+    </animate>
+    <animate attributeName="cy" repeatCount="indefinite" dur="20.8s" begin="800ms"
+      values="40; 40; -20; -20"
+      keyTimes="0; 0.3782; 0.4038; 1"></animate>
+  </circle>
+  <circle cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributeName="cx" repeatCount="indefinite" dur="20.8s" begin="1600ms"
+      values="-20; 760; 760"
+      keyTimes="0; 0.5; 1">
+    </animate>
+    <animate attributeName="cy" repeatCount="indefinite" dur="20.8s" begin="1600ms"
+      values="120; 120; 80; 80"
+      keyTimes="0; 0.2115; 0.25; 1"></animate>
+    <animate attributeName="fill" repeatCount="indefinite" dur="20.8s" begin="1600ms"
+      values="
+        var(--illus);
+        var(--illus);
+        color-mix(in lab, var(--illus) 83%, var(--illus-label));
+        color-mix(in lab, var(--illus) 67%, var(--illus-label));
+        color-mix(in lab, var(--illus) 50%, var(--illus-label));
+        color-mix(in lab, var(--illus) 33%, var(--illus-label));
+        color-mix(in lab, var(--illus) 17%, var(--illus-label));
+        var(--illus-label);
+        var(--illus-label);"
+      keyTimes="0; 0.25; 0.2821; 0.3141; 0.3462; 0.3782; 0.4103; 0.4423; 1">
+    </animate>
+  </circle>
+  <circle cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributeName="cx" repeatCount="indefinite" dur="20.8s" begin="1600ms"
+      values="-20; 250; 250; 760; 760"
+      keyTimes="0; 0.1731; 0.3654; 0.6923; 1">
+    </animate>
+    <animate attributeName="cy" repeatCount="indefinite" dur="20.8s" begin="1600ms"
+      values="40; 40; -20; -20"
+      keyTimes="0; 0.3397; 0.3654; 1"></animate>
+  </circle>
+  <circle cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributeName="cx" repeatCount="indefinite" dur="20.8s" begin="2400ms"
+      values="-20; 760; 760"
+      keyTimes="0; 0.5; 1">
+    </animate>
+    <animate attributeName="cy" repeatCount="indefinite" dur="20.8s" begin="2400ms"
+      values="120; 120; 80; 80"
+      keyTimes="0; 0.2115; 0.25; 1"></animate>
+    <animate attributeName="fill" repeatCount="indefinite" dur="20.8s" begin="2400ms"
+      values="
+        var(--illus);
+        var(--illus);
+        color-mix(in lab, var(--illus) 83%, var(--illus-label));
+        color-mix(in lab, var(--illus) 67%, var(--illus-label));
+        color-mix(in lab, var(--illus) 50%, var(--illus-label));
+        color-mix(in lab, var(--illus) 33%, var(--illus-label));
+        color-mix(in lab, var(--illus) 17%, var(--illus-label));
+        var(--illus-label);
+        var(--illus-label);"
+      keyTimes="0; 0.25; 0.2821; 0.3141; 0.3462; 0.3782; 0.4103; 0.4423; 1">
+    </animate>
+  </circle>
+  <circle cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributeName="cx" repeatCount="indefinite" dur="20.8s" begin="2400ms"
+      values="-20; 190; 190; 760; 760"
+      keyTimes="0; 0.1346; 0.3269; 0.6923; 1">
+    </animate>
+    <animate attributeName="cy" repeatCount="indefinite" dur="20.8s" begin="2400ms"
+      values="40; 40; -20; -20"
+      keyTimes="0; 0.3013; 0.3269; 1"></animate>
+  </circle>
+  <circle cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributeName="cx" repeatCount="indefinite" dur="20.8s" begin="3200ms"
+      values="-20; 760; 760"
+      keyTimes="0; 0.5; 1">
+    </animate>
+    <animate attributeName="cy" repeatCount="indefinite" dur="20.8s" begin="3200ms"
+      values="120; 120; 80; 80"
+      keyTimes="0; 0.2115; 0.25; 1"></animate>
+    <animate attributeName="fill" repeatCount="indefinite" dur="20.8s" begin="3200ms"
+      values="
+        var(--illus);
+        var(--illus);
+        color-mix(in lab, var(--illus) 83%, var(--illus-label));
+        color-mix(in lab, var(--illus) 67%, var(--illus-label));
+        color-mix(in lab, var(--illus) 50%, var(--illus-label));
+        color-mix(in lab, var(--illus) 33%, var(--illus-label));
+        color-mix(in lab, var(--illus) 17%, var(--illus-label));
+        var(--illus-label);
+        var(--illus-label);"
+      keyTimes="0; 0.25; 0.2821; 0.3141; 0.3462; 0.3782; 0.4103; 0.4423; 1">
+    </animate>
+  </circle>
+  <circle cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributeName="cx" repeatCount="indefinite" dur="20.8s" begin="3200ms"
+      values="-20; 130; 130; 760; 760"
+      keyTimes="0; 0.0962; 0.2885; 0.6923; 1">
+    </animate>
+    <animate attributeName="cy" repeatCount="indefinite" dur="20.8s" begin="3200ms"
+      values="40; 40; -20; -20"
+      keyTimes="0; 0.2628; 0.2885; 1"></animate>
+  </circle>
+  <circle cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributeName="cx" repeatCount="indefinite" dur="20.8s" begin="4000ms"
+      values="-20; 760; 760"
+      keyTimes="0; 0.5; 1">
+    </animate>
+    <animate attributeName="cy" repeatCount="indefinite" dur="20.8s" begin="4000ms"
+      values="120; 120; 80; 80"
+      keyTimes="0; 0.2115; 0.25; 1"></animate>
+    <animate attributeName="fill" repeatCount="indefinite" dur="20.8s" begin="4000ms"
+      values="
+        var(--illus);
+        var(--illus);
+        color-mix(in lab, var(--illus) 83%, var(--illus-label));
+        color-mix(in lab, var(--illus) 67%, var(--illus-label));
+        color-mix(in lab, var(--illus) 50%, var(--illus-label));
+        color-mix(in lab, var(--illus) 33%, var(--illus-label));
+        color-mix(in lab, var(--illus) 17%, var(--illus-label));
+        var(--illus-label);
+        var(--illus-label);"
+      keyTimes="0; 0.25; 0.2821; 0.3141; 0.3462; 0.3782; 0.4103; 0.4423; 1">
+    </animate>
+  </circle>
+  <circle cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributeName="cx" repeatCount="indefinite" dur="20.8s" begin="4000ms"
+      values="-20; 70; 70; 760; 760"
+      keyTimes="0; 0.0577; 0.25; 0.6923; 1">
+    </animate>
+    <animate attributeName="cy" repeatCount="indefinite" dur="20.8s" begin="4000ms"
+      values="40; 40; -20; -20"
+      keyTimes="0; 0.2244; 0.25; 1"></animate>
+  </circle>
+  <circle cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributeName="cx" repeatCount="indefinite" dur="20.8s" begin="4800ms"
+      values="-20; 760; 760"
+      keyTimes="0; 0.5; 1">
+    </animate>
+    <animate attributeName="cy" repeatCount="indefinite" dur="20.8s" begin="4800ms"
+      values="120; 120; 80; 80"
+      keyTimes="0; 0.1859; 0.2115; 1"></animate>
+    <animate attributeName="fill" repeatCount="indefinite" dur="20.8s" begin="4800ms"
+      values="
+        var(--illus);
+        var(--illus);
+        color-mix(in lab, var(--illus) 83%, var(--illus-label));
+        color-mix(in lab, var(--illus) 67%, var(--illus-label));
+        color-mix(in lab, var(--illus) 50%, var(--illus-label));
+        color-mix(in lab, var(--illus) 33%, var(--illus-label));
+        color-mix(in lab, var(--illus) 17%, var(--illus-label));
+        var(--illus-label);
+        var(--illus-label);"
+      keyTimes="0; 0.25; 0.2821; 0.3141; 0.3462; 0.3782; 0.4103; 0.4423; 1">
+    </animate>
+  </circle>
+  <circle cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributeName="cx" repeatCount="indefinite" dur="20.8s" begin="4800ms"
+      values="-20; 10; 10; 760; 760"
+      keyTimes="0; 0.0192; 0.2115; 0.6923; 1">
+    </animate>
+    <animate attributeName="cy" repeatCount="indefinite" dur="20.8s" begin="4800ms"
+      values="40; 40; -20; -20"
+      keyTimes="0; 0.1854; 0.2115; 1"></animate>
+  </circle>
+  <circle cx="-20" cy="40" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributeName="cx" repeatCount="indefinite" dur="20.8s" begin="5600ms"
+      values="-20; 760; 760"
+      keyTimes="0; 0.5; 1">
+    </animate>
+    <animate attributeName="cy" repeatCount="indefinite" dur="20.8s" begin="5600ms"
+      values="120; 120; 80; 80"
+      keyTimes="0; 0.1474; 0.1731; 1"></animate>
+    <animate attributeName="fill" repeatCount="indefinite" dur="20.8s" begin="5600ms"
+      values="
+        var(--illus);
+        var(--illus);
+        color-mix(in lab, var(--illus) 83%, var(--illus-label));
+        color-mix(in lab, var(--illus) 67%, var(--illus-label));
+        color-mix(in lab, var(--illus) 50%, var(--illus-label));
+        color-mix(in lab, var(--illus) 33%, var(--illus-label));
+        color-mix(in lab, var(--illus) 17%, var(--illus-label));
+        var(--illus-label);
+        var(--illus-label);"
+      keyTimes="0; 0.25; 0.2821; 0.3141; 0.3462; 0.3782; 0.4103; 0.4423; 1">
+    </animate>
+  </circle>
+  <circle cx="-20" cy="80" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributeName="cx" repeatCount="indefinite" dur="20.8s" begin="6400ms"
+      values="-20; 760; 760"
+      keyTimes="0; 0.5; 1">
+    </animate>
+    <animate attributeName="cy" repeatCount="indefinite" dur="20.8s" begin="6400ms"
+      values="120; 120; 80; 80"
+      keyTimes="0; 0.1090; 0.1346; 1"></animate>
+    <animate attributeName="fill" repeatCount="indefinite" dur="20.8s" begin="6400ms"
+      values="
+        var(--illus);
+        var(--illus);
+        color-mix(in lab, var(--illus) 83%, var(--illus-label));
+        color-mix(in lab, var(--illus) 67%, var(--illus-label));
+        color-mix(in lab, var(--illus) 50%, var(--illus-label));
+        color-mix(in lab, var(--illus) 33%, var(--illus-label));
+        color-mix(in lab, var(--illus) 17%, var(--illus-label));
+        var(--illus-label);
+        var(--illus-label);"
+      keyTimes="0; 0.25; 0.2821; 0.3141; 0.3462; 0.3782; 0.4103; 0.4423; 1">
+    </animate>
+  </circle>
+  <circle cx="-20" cy="80" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributeName="cx" repeatCount="indefinite" dur="20.8s" begin="7200ms"
+      values="-20; 760; 760"
+      keyTimes="0; 0.5; 1">
+    </animate>
+    <animate attributeName="cy" repeatCount="indefinite" dur="20.8s" begin="7200ms"
+      values="120; 120; 80; 80"
+      keyTimes="0; 0.0705; 0.0962; 1"></animate>
+    <animate attributeName="fill" repeatCount="indefinite" dur="20.8s" begin="7200ms"
+      values="
+        var(--illus);
+        var(--illus);
+        color-mix(in lab, var(--illus) 83%, var(--illus-label));
+        color-mix(in lab, var(--illus) 67%, var(--illus-label));
+        color-mix(in lab, var(--illus) 50%, var(--illus-label));
+        color-mix(in lab, var(--illus) 33%, var(--illus-label));
+        color-mix(in lab, var(--illus) 17%, var(--illus-label));
+        var(--illus-label);
+        var(--illus-label);"
+      keyTimes="0; 0.25; 0.2821; 0.3141; 0.3462; 0.3782; 0.4103; 0.4423; 1">
+    </animate>
+  </circle>
+  <circle cx="-20" cy="80" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributeName="cx" repeatCount="indefinite" dur="20.8s" begin="8000ms"
+      values="-20; 760; 760"
+      keyTimes="0; 0.5; 1">
+    </animate>
+    <animate attributeName="cy" repeatCount="indefinite" dur="20.8s" begin="8000ms"
+      values="120; 120; 80; 80"
+      keyTimes="0; 0.0321; 0.0577; 1"></animate>
+    <animate attributeName="fill" repeatCount="indefinite" dur="20.8s" begin="8000ms"
+      values="
+        var(--illus);
+        var(--illus);
+        color-mix(in lab, var(--illus) 83%, var(--illus-label));
+        color-mix(in lab, var(--illus) 67%, var(--illus-label));
+        color-mix(in lab, var(--illus) 50%, var(--illus-label));
+        color-mix(in lab, var(--illus) 33%, var(--illus-label));
+        color-mix(in lab, var(--illus) 17%, var(--illus-label));
+        var(--illus-label);
+        var(--illus-label);"
+      keyTimes="0; 0.25; 0.2821; 0.3141; 0.3462; 0.3782; 0.4103; 0.4423; 1">
+    </animate>
+  </circle>
+  <circle cx="-20" cy="80" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributeName="cx" repeatCount="indefinite" dur="20.8s" begin="8800ms"
+      values="-20; 760; 760"
+      keyTimes="0; 0.5; 1">
+    </animate>
+    <animate attributeName="cy" repeatCount="indefinite" dur="20.8s" begin="8800ms"
+      values="110; 80; 80"
+      keyTimes="0; 0.0192; 1"></animate>
+    <animate attributeName="fill" repeatCount="indefinite" dur="20.8s" begin="8800ms"
+      values="
+        var(--illus);
+        var(--illus);
+        color-mix(in lab, var(--illus) 83%, var(--illus-label));
+        color-mix(in lab, var(--illus) 67%, var(--illus-label));
+        color-mix(in lab, var(--illus) 50%, var(--illus-label));
+        color-mix(in lab, var(--illus) 33%, var(--illus-label));
+        color-mix(in lab, var(--illus) 17%, var(--illus-label));
+        var(--illus-label);
+        var(--illus-label);"
+      keyTimes="0; 0.25; 0.2821; 0.3141; 0.3462; 0.3782; 0.4103; 0.4423; 1">
+    </animate>
+  </circle>
+  <circle cx="-20" cy="80" r="18" stroke-width="1.5" stroke="var(--illus-label)" fill="var(--illus)">
+    <animate attributeName="cx" repeatCount="indefinite" dur="20.8s" begin="9600ms"
+      values="-20; 760; 760"
+      keyTimes="0; 0.5; 1">
+    </animate>
+    <animate attributeName="fill" repeatCount="indefinite" dur="20.8s" begin="9600ms"
+      values="
+        var(--illus);
+        var(--illus);
+        color-mix(in lab, var(--illus) 83%, var(--illus-label));
+        color-mix(in lab, var(--illus) 67%, var(--illus-label));
+        color-mix(in lab, var(--illus) 50%, var(--illus-label));
+        color-mix(in lab, var(--illus) 33%, var(--illus-label));
+        color-mix(in lab, var(--illus) 17%, var(--illus-label));
+        var(--illus-label);
+        var(--illus-label);"
+      keyTimes="0; 0.25; 0.2821; 0.3141; 0.3462; 0.3782; 0.4103; 0.4423; 1">
+    </animate>
+  </circle-->
+  <text x="520" y="35" fill="var(--text)" text-anchor="middle" font-size="large" font-weight="bold">CPU</text>
+  <rect x="370" y="5" width="300" height="140" stroke="var(--muted)" stroke-width="5" fill="none"/>
+</svg>
 
 So the situation with these more modern architectures is very different from
 before: branching on conditions that are almost always `true` and only
