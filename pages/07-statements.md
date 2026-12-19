@@ -64,7 +64,8 @@ means this is a valid statement:
 ```cpp
 ;
 ```
-We'll see both how it can be useful or hurtful shortly.
+It's called the null statement, and we'll see both how it can be useful or
+hurtful shortly.
 
 ## Compound statements
 
@@ -125,7 +126,7 @@ compound statement. Its scope spans the whole exercise block, so it is
 accessible. You can change the last line to `a = 2;` and see that would work.
 
 ````pitfall: Name hiding
-If we were to declare in the same scope, two variables with the same name, we
+If we were to declare in the same scope two variables with the same name, we
 would face an error:
 
 ```playground: Variable Redaclaration
@@ -1573,10 +1574,10 @@ color-mix(in lab, var(--illus) 100%, var(--illus-label))"
 <rect x="370" y="5" width="300" height="140" stroke="var(--muted)" stroke-width="5" fill="none"></rect>
 </svg>
 
-Of course, when we guess wrong, the cost is more, instead. The roll-back is very
-fast, but nowadays processing pipelines are several times longer than they used
-to be, and once all instructions of the wrong branch have been rolled back the
-pipeline needs refilling as before.
+On the other hand, when we guess wrong, the cost is more, instead. The roll-back
+is very fast, but nowadays processing pipelines are several times longer than
+they used to be, and once all instructions of the wrong branch have been rolled
+back the pipeline needs refilling as before.
 
 
 <svg width="100%">
@@ -2211,12 +2212,15 @@ So the situation with these more modern architectures is very different from
 before: branching on conditions that are almost always `true` and only
 occasionally `false`, or on conditions that are almost always `false` and only
 occasionally `true` cost much less than before. On the other hand, conditions
-that are equally distributed (equiprobability), are even more expensive than
-before (relative to other instructions).
+that don't follow any pattern and are equally distributed (equiprobability), are
+even more expensive than before (relative to other instructions).
 
 We mentioned earlier that not all branch-predictors are equal. Low-end
 processors can have branch predictors that are not as performant as high-end
 processors, leading to sometimes significant differences in performance.
+For instance, high-end predictors can detect complex patterns alternating
+branches over multiple iterations, allowing them to guess correctly in complex
+situations that lower-end predictors might see as random and fail to predict.
 
 It will be helpful to have that in mind because it will help understanding why
 the language and a lot of code gets to great length to avoid branching, but also
@@ -2230,7 +2234,8 @@ attributes `[[likely]]` and `[[unlikely]]`.
 This is an advanced tool for very specific cases, not something to use
 everywhere. The compiler is free to ignore it: it's only a hint. But also, by
 getting it wrong, we can really damage the performances. Code evolves, and it is
-not so unlikely that the attribute could remain when the probabilities change.
+not so unlikely that the attribute could remain when the probabilities change,
+making what is correct today wrong tomorrow.
 
 In a `if` statement, the attribute comes after the condition, before the body.
 In an `else` clause, it comes right after the `else`. Confusingly, in a
@@ -2316,9 +2321,10 @@ setting `result` to `2`.
 `case 80` and `case 100` illustrate a case where we might want to use this
 fallthrough behaviour: because `case 100` modifies `result` instead of setting
 its value, by omitting deliberately the `break` for `case 80`, this case sets
-`result` to `12`: `4 + 8`. Now this will most likely issue the warning we
-mentioned before. To remove this warning, you can tell the compiler you know
-what you are doing by adding `[[fallthrough]]` at the end of the `case`.
+`result` to `12`: `4 + 8`. We said before that most compilers issue a "warning"
+when a label falls through to the next. Here, we use the attribute
+`[[fallthrough]]` to tell the compiler that this behaviour here is desired,
+which removes the warning.
 
 Any other value will go to the `default` case, setting `result` to `16`.
 
@@ -2336,7 +2342,7 @@ Instead of testing each value one by one, the compiler uses the value tested
 (the value of the condition expression) as an index into the jump table.
 
 If the values are small and contiguous they are used directly, but even when
-they aren't the compiler can use simple linear arithmetic to (offsetting,
+they aren't the compiler can use simple linear arithmetic (offsetting,
 scaling) to transform the tested value into a convenient index.
 
 For the example above, it could for instance subtract 20 and divide by 20. `case
@@ -2366,3 +2372,52 @@ making value comparison more involved than for single values.
 
 ````
 
+## Iteration statements
+### while statemtents
+
+The `while` statement is also similar to the `if` statement. It also has a
+condition expression (in parenthesis right after the `while` keyword), and a
+body statement.
+
+The difference is that with a `while`, the body statement is executed as long as
+the condition expression is true, in a loop.
+
+This means that if the condition is always `true`, we get an infinite loop, from
+which the program would never escape. In some cases, such loops are a contract
+violation: Undefined Behaviour, which means that anything can happen, including
+crashing the program immediately. This is undesirable, so whenever we use an
+iteration statement, we will have to be careful about the stopping condition for
+that loop.
+
+```playground: While loop
+id: while-loop
+height: 180
+boilerplate_before: |
+  #include <iostream>
+  int main()
+  {
+boilerplate_after: |
+  std::cout << i << std::endl;
+  }
+default_code: |
+  int i{1};
+
+  while(i < 42)
+  {
+    i += i * 2;
+  }
+```
+
+- On the first iteration, `i` is `1`, which is less than `42`, so we execute the
+body statement. The expression statement inside the compound statement will add
+to `i` (`1`), `i * 2` (2), so now, `i` is `3`.
+- On the second iteration, `i` is now `3`, which is still less than `42`, so the
+  body is executed again. `i += i * 2` adds `6` to `3`, making `9`.
+- `i` is `9`, `9 < 42` is `true`, so we execute the body statement once more.
+  `i` becomes `9` + `18`: `27`.
+- `27` is less than `42` still, so we execute the body statement again. `i`
+  becomes `27` + `54`: `81`.
+- This time, `81` is greater than `42`. `i < 42` is `false`, so we skip the body
+  statement, and continue the execution.
+
+What would happen if `i` was initialised to `0` instead of `1`?
