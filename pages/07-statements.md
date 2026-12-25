@@ -2445,13 +2445,51 @@ we want to do something, and then decide if we should loop: have the test on the
 condition expression happen after executing the body statement. This is what the
 `do-while` statement offers.
 
-Suppose we want to isolate every digit of a number into an array.
+Suppose we want to isolate every digit of an integer into an array.
 
 - We can extract the right-most digit of a number using the modulo `%` operator.
   It gives the remainder of the Euclidiean division. If we take the remainder of
   the Euclidian division by 10 (`n % 10`), it gives us the right-most digit.
-- 
+- Then, if we divide (integer division) the number by `10`, we discard the
+  right-most digit.
+- We now have a new right-most digit to extract, so we can repeat these
+  operations
+- You might remember we said earlier that whenever we create a loop in the
+  execution flow, we have to be careful about its stopping condition. In this
+  case we will stop when there is nothing left from the initial number.
 
+Let's look at how we could implement this with a `while`, and why we would
+likely prefer using a do-while statement instead.
+
+
+```playground: while isolate digits
+id: while-isolate-digits
+height: 250
+boilerplate_before: |
+  #include <array>
+  #include <iostream>
+  int main()
+  {
+boilerplate_after: |
+  std::cout << "{" << digits[0];
+
+  for(size_t i = 1; i < digits.size(); ++i)
+    std::cout << ", " << digits[i];
+
+    std::cout << "}" << std::endl;
+  }
+default_code: |
+  int number{3132979};
+  std::array<int, 15> digits{};
+  int currentIndex{0};
+
+  while(number)
+  {
+    digits[currentIndex] = number % 10;
+    number /= 10;
+    currentIndex++;
+  } 
+```
 
 
 ### break and continue

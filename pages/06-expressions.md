@@ -62,6 +62,25 @@ It gives the remainder of a division: `11 % 3` is `2`, because 11 is 3&times;3 +
 2. Note that it defines the sign of the result like a division operation would.
 You can test it above.
 
+````pitfall: Undefined Behaviour
+As we mentioned [before](05-processing.html), our instructions will be followed
+to the bitter end, with obedience, and with little guardrails if we don't add
+them ourselves. If our instructions lead to disaster, disaster we'll get.
+
+A common explosive concoction consists in instructing a division by 0 with
+integers (integer division), or the remainder of such a division (modulo).
+
+```cpp
+a / b;
+a % b;
+```
+The code appears innocent enough, but if `b` can sometimes be `0`, we
+effectively divide (then modulo) by 0. It is "Undefined Behaviour" (UB). This
+means that the outcome of this operation is not defined by the language rules,
+and literally anything could happen. In practice, the program usually crashes
+instantly in this case.
+````
+
 ````aside> For readers adept at binary: bitwise operators
 There are also operators acting on the bitwise representation of the values.
 
