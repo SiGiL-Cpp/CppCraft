@@ -14,7 +14,7 @@ self-standing structure expressing a complete instruction for the program.
 
 We have already seen declaration statements without naming them when we
 introduced the [variables](03-types.html#variables), and
-[aggregates](04-aggreates.html).
+[aggregates](04-aggregates.html).
 
 ```cpp
 int i;
@@ -45,12 +45,12 @@ Variables have a **scope**, but we'll get to that in a minute.
 
 ## Expression statements
 
-An [expressions](06-expressions.html) followed by a semicolon `;` is an
+An [expression](06-expressions.html) followed by a semicolon `;` is an
 expression statement. It is both one of the simplest and most used type of
 statements.
 
 ```cpp
-int i, j{25};
+int i{0}, j{25};
 i += 42 * j - 3;
 ```
 The code above shows a declaration statement followed by an expression
@@ -58,7 +58,7 @@ statement.
 
 ### Null statements
 
-Surprisingly enough, the expression in an expression statment is optional. Which
+Surprisingly enough, the expression in an expression statement is optional. Which
 means this is a valid statement:
 
 ```cpp
@@ -69,7 +69,7 @@ hurtful shortly.
 
 ## Compound statements
 
-A compound statement is one statement that groups any number of statments. It
+A compound statement is one statement that groups any number of statements. It
 wraps the statements it groups between curly braces `{` `}`.
 
 ```cpp
@@ -86,13 +86,13 @@ expression statements as one group).
 
 ### Variable scope
 
-We mentioned in passing earlier that variable have a scope. The scope of a
+We mentioned in passing earlier that variables have a scope. The scope of a
 variable defines where it can be accessed from: where its name is known.
 
 A compound statement, also sometimes called a *block* introduces a new variable
 scope. What that means is that variables introduced inside the compound
 statement will "go out of scope" at the end of the compound statement. They may
-or may no longer exist, but eithre way, we can no longer call their name.
+or may not still exist, but either way, we can no longer call their name.
 
 ```playground: Variable Scope
 id: variable-scope
@@ -118,7 +118,7 @@ The code above fails with an error. The error says that `c` was not declared in
 this scope, and points at the last line `c = 2`.
 
 This is because as `c` was declared inside a compound statement, its scope ended
-with the closing of that compund statement `}`. After this, the name `c` no
+with the closing of that compound statement `}`. After this, the name `c` no
 longer refers to it.
 
 Note that `a`, which was declared in the scope above, was reachable inside the
@@ -129,7 +129,7 @@ accessible. You can change the last line to `a = 2;` and see that would work.
 If we were to declare in the same scope two variables with the same name, we
 would face an error:
 
-```playground: Variable Redaclaration
+```playground: Variable Redeclaration
 id: variable-redec
 height: 100
 boilerplate_before: |
@@ -170,7 +170,7 @@ default_code: |
 This is usually considered a **bad practice**, as it makes things quite
 confusing.
 
-Here, when the second variable `a` is introduced inside the compount statement,
+Here, when the second variable `a` is introduced inside the compound statement,
 it hides the first one. As long as this second variable `a` is in scope, the
 name `a` will refer to it, making the first variable `a` inaccessible through
 this name. After the compound statement ends, closing the scope at the `}`, `a`
@@ -185,14 +185,13 @@ value `1`.
 
 An `if` statement has two main parts:
 - an expression condition,
-- a conditional body statement that is executed only if the condition evaluated
+- a conditional body statement that is executed only if the condition evaluates
   to `true`.
 
-The condition must be placed between parenthesis `(` `)` that follow the `if`.
-The condition is "contextually" converted to a boolean value. Instead of an
-expression, it can also be a simple declaration statement.
+The condition must be placed between parentheses `(` `)` that follow the `if`.
+The condition is "contextually" converted to a boolean value.
 
-The body statement that is executed only of the condition is `true` may
+The body statement that is executed only if the condition is `true` may
 or may not be a compound statement. Either way, it introduces its own scope
 (like a compound statement).
 
@@ -201,12 +200,29 @@ if(a > 100)
   a -= 50;
 ```
 
-Since C++17, the parenthesis after the `if` keyword can also hold an
+Instead of an expression, the condition can also be a variable declaration with
+an initializer (without a semicolon `;`).
+
+```cpp
+if(int step{max - min})
+{
+  progress = (current - min) * 100 / step;
+}
+```
+In the code above, we imagine that we have max and min values already declared
+with a value already provided. We want to compute `progress`, but if step (`max
+- min`) happened to be 0, it would lead to dividing by `0` which is Undefined
+  Behaviour and would crash the program. To avoid this, we test first whether
+  it is `0` or not, and only if it is not `0`, we (now safely) perform the
+  computation.
+
+Since C++17, the parentheses after the `if` keyword can also hold a separate
 initialisation statement before the condition expression. The point of this
-initialisation statement is that it shares the same scope as the body statement.
-It is habitually used to introduce new variables needed in the condition
-expression, but not outside of the if statement. The initialisation statement
-can only be an expression statement or a simple declaration statement.
+initialisation statement is that it shares the same scope as the whole `if`
+statement. It is habitually used to introduce new variables needed in the `if`
+statement, but not outside of it. The initialisation statement can only be an
+expression statement, a simple declaration statement (ending with a semicolon
+`;`), or an alias declaration (we'll see these later).
 
 ```cpp
 if(int calc{(a + b) / (c % d)}; calc > 10)
@@ -214,9 +230,9 @@ if(int calc{(a + b) / (c % d)}; calc > 10)
   result = calc * 3;
 }
 ```
-In this example, the initialisation statement allows to compute `calc` only once
-and reuse its value in the conditional body statement, while keeping its scope
-limited to the if statement.
+In this example, the initialisation statement allows computing `calc` only once
+and reusing its value in the conditional body statement, while keeping its
+scope limited to the `if` statement.
 
 ### else clause
 
@@ -226,14 +242,14 @@ only if the `if`'s condition expression evaluates to `false`.
 
 ```cpp
 if(currentSpeed > 0)
- timeToDestination = distance / currentSpeed;
+  timeToDestination = distance / currentSpeed;
 else
   timeToDestination = distance / minSpeed;
 ```
 
 If several `if`/`else` are nested into each other, the `else` clause applies to
-the `if` that is closest to it. One common pattern of such nesting happens when
-a variable is tested against several conditions:
+the `if` without an `else` that is closest to it. One common pattern of such
+nesting happens when a variable is tested against several conditions:
 
 ```cpp
 if(a > 100)
@@ -274,7 +290,7 @@ will follow a single path, and reject the others.
 For a long time, this has been the bane of performances.
 
 If we picture the operations the processor must process as a ribbon, the
-processor doesn't opoerate one instruction at a time. It is a "pipeline", with
+processor doesn't operate one instruction at a time. It is a "pipeline", with
 several operations being processed simultaneously inside the processor. To put
 it another way, when one instruction enters the processor's pipeline, it starts
 being executed, but we don't wait for that operation to complete to start on the
@@ -869,7 +885,7 @@ pipeline, instead of 4.
 
 Nowadays, this has changed. Modern processors have something called "branch
 prediction". There are different quality of branch prediction, but the general
-principle is as follows: instead of stalling, emptying the pipeling while the
+principle is as follows: instead of stalling, emptying the pipeline while the
 condition goes through, and restarting, it takes one branch (trying to predict
 the right one), and continues to cram it in the processor's pipeline along the
 condition evaluation.
@@ -891,7 +907,7 @@ branches on such values always favour a specific outcome, and predict
 accordingly (until the user changes the setting, at which point the prediction
 will be wrong a few times before revising its prediction).
 
-Everytime we guess correctly, the cost of branching is 0.
+Every time we guess correctly, the cost of branching is 0.
 
 <svg width="100%">
 <line x1="-20" y1="80" x2="760" y2="80" stroke="var(--text)">
@@ -2237,7 +2253,7 @@ getting it wrong, we can really damage the performances. Code evolves, and it is
 not so unlikely that the attribute could remain when the probabilities change,
 making what is correct today wrong tomorrow.
 
-In a `if` statement, the attribute comes after the condition, before the body.
+In an `if` statement, the attribute comes after the condition, before the body.
 In an `else` clause, it comes right after the `else`. Confusingly, in a
 `switch` statement (next section), it comes before the `case` keyword.
 
@@ -2255,15 +2271,15 @@ learn more about it I recommend the blog article [Branch predictor: How many
 ### switch statements
 
 The `switch` statement can be a good alternative to `if` / `else if` chains. It
-selects and execute one statement out of several options. Unfortunately it is
+selects and executes one statement out of several options. Unfortunately it is
 also a specific tool for a specific usage with a number of sharp edges.
 
 Like the `if` it has a condition expression (which can also be a simple
 declaration), but instead of converting it to a boolean value, it compares the
-value of the expression agains several options provided as "labels". But here is
-our first sharp edge: the value of that expression must be an integral type.
-`int`, `char`, `bool`, or an `enum` value that we will see later, but no
-character string, no floating-point, no custom types.
+value of the expression against several options provided as "labels". But here is
+our first sharp edge: the value of that expression must be an integral or
+enumeration type. `int`, `char`, `bool`, or an `enum` value that we will see
+later, but no character string, no floating-point, no custom types.
 
 There are two types of labels:
 - `case`, followed by a constant expression. If the condition expression
@@ -2294,7 +2310,7 @@ switch(a)
     break;
   case 80:
     result = 4;
-    [[fallthrough]]
+    [[fallthrough]];
   case 100:
     result += 8;
     break;
@@ -2311,8 +2327,8 @@ we mentioned before: because `break` was forgotten, execution continues, and
 overwrites `result`. Observing this program, it will look as if `case 20` is
 inexplicably ignored, yielding instead the result expected for `case 40`.
 
-Most compiler will issue a "warning" in such case. Although warning are usually
-non-blocking (unless explicitely configured to be treated as errors), it can
+Most compilers will issue a "warning" in such case. Although warnings are usually
+non-blocking (unless explicitly configured to be treated as errors), it can
 save a lot of time to pay attention to them.
 
 `case 40` has a break, and will thus safely jump outside of the `switch` after
@@ -2323,7 +2339,7 @@ fallthrough behaviour: because `case 100` modifies `result` instead of setting
 its value, by omitting deliberately the `break` for `case 80`, this case sets
 `result` to `12`: `4 + 8`. We said before that most compilers issue a "warning"
 when a label falls through to the next. Here, we use the attribute
-`[[fallthrough]]` to tell the compiler that this behaviour here is desired,
+`[[fallthrough]];` to tell the compiler that this behaviour here is desired,
 which removes the warning.
 
 Any other value will go to the `default` case, setting `result` to `16`.
@@ -2367,29 +2383,29 @@ Floating points are [too treacherous](./01-data.html#bytes-as-floating-point-)
 to survive reliably such clever manipulations. Consider for instance that `0.1f
 + 0.2f` is **not** equal to `0.3f`. It would be very error-prone.
 
-Strings have their own challenge. They are inhernetly arrays (many characters),
+Strings have their own challenge. They are inherently arrays (many characters),
 making value comparison more involved than for single values.
 
 ````
 
 ## Iteration statements
-### while statemtents
+### while statements
 
 The `while` statement is also similar to the `if` statement. It also has a
-condition expression (in parenthesis right after the `while` keyword), and a
+condition expression (in parentheses right after the `while` keyword), and a
 body statement.
 
 The difference is that with a `while`, the body statement is executed as long as
 the condition expression is true, in a loop.
 
 This means that if the condition is always `true`, we get an infinite loop, from
-which the program would never escape. In some cases, such loops are a contract
-violation: Undefined Behaviour, which means that anything can happen, including
-crashing the program immediately. This is undesirable, so whenever we use an
-iteration statement, we will have to be careful about the stopping condition for
-that loop.
+which the program would never escape. In some cases (made more rare with
+C++26), such loops are a contract violation: Undefined Behaviour, which means
+that anything can happen, including crashing the program immediately. This is
+undesirable, so whenever we use an iteration statement, we will have to be
+careful about the stopping condition for that loop.
 
-```playground: While loop
+```playground: while loop
 id: while-loop
 height: 180
 boilerplate_before: |
@@ -2410,7 +2426,7 @@ default_code: |
 
 - On the first iteration, `i` is `1`, which is less than `42`, so we execute the
 body statement. The expression statement inside the compound statement will add
-to `i` (`1`), `i * 2` (2), so now, `i` is `3`.
+`i * 2` (2) to `i` (`1`), so now, `i` is `3`.
 - On the second iteration, `i` is now `3`, which is still less than `42`, so the
   body is executed again. `i += i * 2` adds `6` to `3`, making `9`.
 - `i` is `9`, `9 < 42` is `true`, so we execute the body statement once more.
@@ -2421,3 +2437,119 @@ to `i` (`1`), `i * 2` (2), so now, `i` is `3`.
   statement, and continue the execution.
 
 What would happen if `i` was initialised to `0` instead of `1`?
+
+### do-while statements
+
+The `while` statement starts with testing the condition expression. Sometimes,
+we want to do something, and then decide if we should loop: have the test on the
+condition expression happen after executing the body statement. This is what the
+`do-while` statement offers.
+
+Suppose we want to isolate every digit of a number into an array.
+
+- We can extract the right-most digit of a number using the modulo `%` operator.
+  It gives the remainder of the Euclidiean division. If we take the remainder of
+  the Euclidian division by 10 (`n % 10`), it gives us the right-most digit.
+- 
+
+
+
+### break and continue
+
+#### break
+
+We already mentioned the keyword `break` when presenting the `switch` statement,
+but it can be used with all iteration statements.
+
+In a loop, it "breaks" out of the loop.
+
+```playground: break loop
+id: break-loop
+height: 340
+boilerplate_before: |
+  #include <iostream>
+  int main()
+  {
+boilerplate_after: |
+  std::cout << indexOfSeven << std::endl;
+  }
+default_code: |
+  int number{17340729};
+  int indexOfSeven{-1};
+  int currentIndex{1};
+
+  while(number > 0)
+  {
+    if(number % 10 == 7)
+    {
+      indexOfSeven = currentIndex;
+      break;
+    }
+    number /= 10;
+    ++currentIndex;
+  }
+```
+
+The code above looks for first (right-most) position digit `7` appears in the
+number `number`, and sets `indexOfSeven` to the index of that digit in the
+number, where `1` is the right-most digit, `2` the second to last, etc.
+
+- The main idea is to check each digit in order, from the right-most to the
+  left-most.
+- To do that, we will check the right-most digit, and if it is not a `7`, we
+  will discard it, by dividing the number by `10`.
+- To check the right-most digit, we will extract it. We do that by using the `%`
+  modulo operation, which gives us the remainder of a Euclidian division. In
+  this case we take the remainder of the division by `10`. It is "what is lost
+  when we divide the number by ten". So `number % 10` gives us the right-most
+  digit of `number`.
+- So if we read the code from top to bottom:
+  - We initialise `indexOfSeven` to `-1` which will be our code for "There is no
+    digit `7` in `number`".
+  - We initialise the `currentIndex` which will be the index of the digit we
+    will consider next.
+  - As long as (`while`) we have not exhausted all the digits of `number`:
+    - If the right-most digit is `7`:
+      - Set `indexOfSeven` to that index.
+      - And jump out of the loop to stop.
+    - Then, we discard the right-most number.
+    - Increment `currentIndex` as we are now ready to consider the next digit.
+
+Note that if we didn't `break` out of the loop, we could encounter another `7`
+in the number, and change `indexOfSeven` again. You can try it. The code would
+no longer find the right-most position of the digit `7` in the number, but the
+left-most instead.
+
+#### continue
+
+`continue` is used with iteration statements (it can **not** be used in a
+`switch` statement). Instead of breaking out of the loop, it jumps to the next
+condition check of the loop.
+
+Suppose we have run the previous program (the one that finds the index of the
+right-most digit `7` in a number) over a collection of numbers, and we now want
+to find the average of these indices: on average what is the index of the
+right-most occurrence of the digit `7` in a collection of numbers.
+
+```playground: continue loop
+id: continue-loop
+height: 360
+boilerplate_before: |
+  #include <iostream>
+  int main()
+  {
+boilerplate_after: |
+  std::cout << reversed << std::endl;
+  }
+default_code: |
+  std::array<int, 8> numbers{327, 128, 1703, 20859, 7538, 3773, 7983, 382};
+  std::array<int, 8> indices{1, -1, 3, -1, 4, 2, 4, -1};
+
+  float indicesSum{0.0f};
+  int numberOfIndices{0};
+
+  while (number > 0)
+  {
+    if(indice
+  }
+```
