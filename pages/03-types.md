@@ -1,5 +1,5 @@
 ---
-title: "03 — Types"
+title: "03 - Types"
 prev: "02-data"
 next: "04-aggregates"
 ---
@@ -523,7 +523,7 @@ But if we attempt to do nonsensical things, like initializing a character from a
 number or an integral number from a floating point, or a 4-Byte floating point
 from a value it cannot hold, or a boolean from a number, the compiler stops us.
 
-```playground: Compilation error — narrowing
+```playground: Compilation error - narrowing
 id: type-error-01
 boilerplate_before: |
   #include <iostream>
@@ -542,7 +542,7 @@ default_code: |
 It stops us if we attempt to modify a variable we have indicated as being
 constant.
 
-```playground: Compilation error — enforcing constness
+```playground: Compilation error - enforcing constness
 id: type-error-02
 boilerplate_before: |
   #include <iostream>

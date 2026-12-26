@@ -1,5 +1,5 @@
 ---
-title: "02 — Data"
+title: "02 - Data"
 prev: "01-data"
 next: "03-types"
 ---

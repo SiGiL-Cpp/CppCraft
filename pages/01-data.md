@@ -1,5 +1,5 @@
 ---
-title: "01 — Data"
+title: "01 - Data"
 prev: null
 next: "02-data"
 ---

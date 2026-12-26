@@ -1,5 +1,5 @@
 ---
-title: "06 — Expressions"
+title: "06 - Expressions"
 prev: "05-processing"
 next: "07-statements"
 ---

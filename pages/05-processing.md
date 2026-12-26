@@ -1,5 +1,5 @@
 ---
-title: "05 — Processing"
+title: "05 - Processing"
 prev: "04-aggregates"
 next: "06-expressions"
 ---

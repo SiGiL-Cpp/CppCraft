@@ -1,5 +1,5 @@
 ---
-title: "04 — Aggregates"
+title: "04 - Aggregates"
 prev: "03-types"
 next: "05-processing"
 ---
