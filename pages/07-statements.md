@@ -210,11 +210,11 @@ if(int step{max - min})
 }
 ```
 In the code above, we imagine that we have max and min values already declared
-with a value already provided. We want to compute `progress`, but if step (`max
-- min`) happened to be 0, it would lead to dividing by `0` which is Undefined
-  Behaviour and would crash the program. To avoid this, we test first whether
-  it is `0` or not, and only if it is not `0`, we (now safely) perform the
-  computation.
+with a value already provided. We want to compute `progress`, but if step (
+`max - min`) happened to be 0, it would lead to dividing by `0` which is
+Undefined Behaviour and would crash the program. To avoid this, we test first
+whether it is `0` or not, and only if it is not `0`, we (now safely) perform
+the computation.
 
 Since C++17, the parentheses after the `if` keyword can also hold a separate
 initialisation statement before the condition expression. The point of this
@@ -2376,12 +2376,14 @@ that index (`(a - 20) / 20`), and make only one comparison:
   jump to `default`.
 - any other index: jump to default.
 
+We will return to this later, when we have learned two other notions.
+
 There are other tricks for different cases, such as using dichotomy to converge
 quickly towards the right test for cases where the `case` values are sparse.
 
 Floating points are [too treacherous](./01-data.html#bytes-as-floating-point-)
-to survive reliably such clever manipulations. Consider for instance that `0.1f
-+ 0.2f` is **not** equal to `0.3f`. It would be very error-prone.
+to survive reliably such clever manipulations. Consider for instance that 
+`0.1f + 0.2f` is **not** equal to `0.3f`. It would be very error-prone.
 
 Strings have their own challenge. They are inherently arrays (many characters),
 making value comparison more involved than for single values.
@@ -2397,10 +2399,10 @@ in the next chapter.
 - **Declaration statements** introduce new "identifiers" (typically variables).
 - An [expression](06-expressions.html) followed by a semicolon `;` is an
   **expression statement**.
-  - If the expression is ommited, it is a **null statement**.
+  - If the expression is omitted, it is a **null statement**.
 - Several statements can be grouped as one **compound statement** by wrapping
   them between curly braces `{` `}`.
-- **Selection statements** (`if`, `switch`) allow to conditionaly skip one or
+- **Selection statements** (`if`, `switch`) allow to conditionally skip one or
   several statements.
   - These forks in the flow of execution of the program are called
     **branching** and play an important role in the software performance
