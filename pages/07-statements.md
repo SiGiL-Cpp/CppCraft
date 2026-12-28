@@ -22,13 +22,13 @@ float f {7.5f};
 std::array<char, 256UZ> string {"Hello there."};
 ```
 
-Note that the initialisation part of a declaration can hold an expression (but
-not a statement):
+Note that the initialisation part of a declaration can hold an expression, or a
+list of expressions, but not a statement:
 
 ```cpp
-int width {256};
-int height {512};
-size_t size {width * height};
+unsigned int width {256U};
+unsigned int height {512U};
+std::size_t size {width * height};
 ```
 
 It is possible to declare several variables in one statement.
@@ -192,8 +192,11 @@ The condition must be placed between parentheses `(` `)` that follow the `if`.
 The condition is "contextually" converted to a boolean value.
 
 The body statement that is executed only if the condition is `true` may
-or may not be a compound statement. Either way, it introduces its own scope
-(like a compound statement).
+or may not be a compound statement. Regardless, the body statement has its own scope.
+The `if` statement itself introduces its own scope from the `if` to the end of
+its body statement, so an `if` introduces at least two scopes:
+- An outer scope spanning the whole `if` statement.
+- Another scope for the body statement.
 
 ```cpp
 if(a > 100)
@@ -201,7 +204,7 @@ if(a > 100)
 ```
 
 Instead of an expression, the condition can also be a variable declaration with
-an initializer (without a semicolon `;`).
+an initialiser (without a semicolon `;`).
 
 ```cpp
 if(int step{max - min})
@@ -218,8 +221,8 @@ the computation.
 
 Since C++17, the parentheses after the `if` keyword can also hold a separate
 initialisation statement before the condition expression. The point of this
-initialisation statement is that it shares the same scope as the whole `if`
-statement. It is habitually used to introduce new variables needed in the `if`
+initialisation statement is that being part of the `if` statement, it shares its
+scope. It is habitually used to introduce new variables needed in the `if`
 statement, but not outside of it. The initialisation statement can only be an
 expression statement, a simple declaration statement (ending with a semicolon
 `;`), or an alias declaration (we'll see these later).
@@ -2279,8 +2282,9 @@ Like the `if` it has a condition expression (which can also be a simple
 declaration), but instead of converting it to a boolean value, it compares the
 value of the expression against several options provided as "labels". But here is
 our first sharp edge: the value of that expression must be an integral or
-enumeration type. `int`, `char`, `bool`, or an `enum` value that we will see
-later, but no character string, no floating-point, no custom types.
+enumeration type, or a type that can implicitly convert into one of these tyoes.
+`int`, `char`, `bool`, or an `enum` value that we will see later, but no
+character string, no floating-point.
 
 There are two types of labels:
 - `case`, followed by a constant expression. If the condition expression

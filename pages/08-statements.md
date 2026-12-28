@@ -21,12 +21,12 @@ body statement.
 The difference is that with a `while`, the body statement is executed as long as
 the condition expression is true, in a loop.
 
-This means that if the condition is always `true`, we get an infinite loop, from
-which the program would never escape. In some cases (made more rare with
-C++26), such loops are a contract violation: Undefined Behaviour, which means
-that anything can happen, including crashing the program immediately. This is
-undesirable, so whenever we use an iteration statement, we will have to be
-careful about the stopping condition for that loop.
+This means that if the condition always evaluates to `true`, we get an infinite
+loop, from which the program would never escape. In some cases (made more rare
+with C++26), such loops are a contract violation: Undefined Behaviour, which
+means that anything can happen, including crashing the program immediately.
+This is undesirable, so whenever we use an iteration statement, we will have to
+be careful about the stopping condition for that loop.
 
 ```playground: while loop
 id: while-loop
@@ -96,17 +96,17 @@ default_code: |
   } 
 ```
 
-Good, that works. Right? Try replacing the initialization value of `number` with
+Good, that works. Right? Try replacing the initialisation value of `number` with
 other values. Do you see a problem?
 
-What happens if `number` is initialized to `0`?
+What happens if `number` is initialised to `0`?
 
 We then find that `number` has `0` digit, because the test at the start of the
 loop is `false` from the start. That's not good.
 
-Initializing `numDigits` to `1` instead of `0` is not a satisfying solution
+Initialising `numDigits` to `1` instead of `0` is not a satisfying solution
 either: it would only be correct when `number` is `0`, but it would be wrong for
-all other values. Go ahead and test it in the snipet above.
+all other values. Go ahead and test it in the snippet above.
 
 A number can never have less than `1` digit, so we would like to enter the body
 of the loop regardless of the value of `number`. We can achieve that by using a
@@ -168,7 +168,7 @@ default_code: |
   }
 ```
 
-One reason this type of loop is so popular is that it separate clearly the
+One reason this type of loop is so popular is that it separates clearly the
 different parts of the iteration:
 - The initialisation is executed once at the start of the loop. It tells what we
   do before starting on the loop (like initialising a counter).
@@ -192,7 +192,7 @@ loop](#traditional-for-loop) sometimes leads to mistakes, because it requires to
 make sure that we keep the number of iterations exactly the same as the number
 of elements in the collection. If we get this wrong, we might miss an element,
 or worse, try to access an element that doesn't exist. This is called an
-"off-by-one" error and is famously one of the hardest thing in programming.
+"off-by-one" error and is famously one of the hardest things in programming.
 
 ```playground: array for loop 
 id: array-for-loop
@@ -217,12 +217,15 @@ default_code: |
 
 The code above should produce the result `0`, but instead will return a "random"
 result. You might get lucky and get `0`, but you could get any number. In some
-extreme cases it could even crash although that is unlikely. This is because
-there is a mistake in this code: the condition in the `for` lopp should be `i <
-4` instead of `i <= 4`. This is because we start at index `0` and there are `4`
-elements, so we should access the elements at indices `0`, `1`, `2`, and `3`.
-The element at index `4` is past our array, and lands in likely uninitialised
-memeory where there could be any value.
+extreme cases it could even crash although that is unlikely. Whether this
+crashes instantly or causes errors later, it is wrong and likely to cause
+trouble.
+
+This problem arises because there is a mistake in this code: the condition in
+the `for` loop should be `i < 4` instead of `i <= 4`. This is because we start
+at index `0` and there are `4` elements, so we should access the elements at
+indices `0`, `1`, `2`, and `3`. The element at index `4` is past our array, and
+lands in likely uninitialised memory where there could be any value.
 
 The range-based `for` loop helps with this in the cases where we want to go
 exactly over every element of a collection. Instead of using a counter we have
@@ -304,7 +307,7 @@ but it can be used with all iteration statements.
 
 In a loop, it "breaks" out of the loop.
 
-Suppose we have an array of number, and we want to find the first number that is
+Suppose we have an array of numbers, and we want to find the first number that is
 negative in that array.
 
 ```playground: break loop
@@ -338,14 +341,16 @@ Try removing the `break` to see how it would change the result.
 
 `continue` is used with iteration statements (it can **not** be used in a
 `switch` statement). Instead of breaking out of the loop, it jumps to the next
-condition check of the loop.
+iteration of the loop. For a `while` or do-while loop it means jumping to the
+condition check. For a `for` loop it means jumping to the next iteration
+statement.
 
 Suppose we get some records from a few weather stations. The data is reported in
 a few arrays:
 - One indicating whether the station is online or offline (boolean).
 - One reporting the elevation of the station in meters.
-- One reporting the row rain percipitation in millimeters.
-- And finally a callibration offset for the rain measurement (in millimeters
+- One reporting the raw rain percipitation in millimeters.
+- And finally a calibration offset for the rain measurement (in millimeters
   too).
 
 We want to compute the accumulated net rain precipitation of only
@@ -426,3 +431,4 @@ the first, and twice in the second.
 
 It remains a matter of taste, but one has to consider how this scales when the
 code becomes much more complicated than these simple examples.
+

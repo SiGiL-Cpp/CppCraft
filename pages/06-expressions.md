@@ -947,3 +947,5 @@ division between two integral values.
     unclear situation with implicit type conversions, `static_cast` allows to
     explicitly convert a value into a chosen type.
 ````
+
+If you are already familiar with the statements including `if`, `switch`, `while`, `for`, you might want to skip ahead to [chapter 09](09-functions.html).
