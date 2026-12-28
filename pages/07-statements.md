@@ -240,7 +240,7 @@ scope limited to the `if` statement.
 ### else clause
 
 `if` statements can also have an `else` clause. The `else` clause has a
-conditional body statement similar to the `if`'s (which also intruduces its own
+conditional body statement similar to the `if`'s (which also introduces its own
 scope). This statement is executed only if the `if`'s condition expression
 evaluates to `false`.
 
@@ -2357,7 +2357,7 @@ if`/`else` sequence, most of the time, ideally by minimising the amount of
 [branching](#branching).
 
 One technique to make the `switch` more efficient than a series of `if`/`else
-if`/`if` uses `jump tables`. A jump table is an array containing the different
+if`/`else` uses `jump tables`. A jump table is an array containing the different
 destinations to jump to (the case label location in the code).
 
 Instead of testing each value one by one, the compiler uses the value tested

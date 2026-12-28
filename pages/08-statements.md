@@ -23,11 +23,12 @@ the condition expression is true, in a loop.
 
 This means that if the condition always evaluates to `true`, we get an infinite
 loop, from which the program would never escape. In some cases (loops with no
-side effects, or, since C++26, non-trivial loops with no side effects), infinite
-loops are Undefined Behaviour, which means that anything can happen, including
-crashing the program immediately. Besides, it means the program never ends. This
-is undesirable, so whenever we use an iteration statement, we will have to be
-careful about the stopping condition for that loop.
+side effects before C++26, or, since C++26, only non-trivial loops with no side
+effects), infinite loops are Undefined Behaviour, which means that anything can
+happen, including crashing the program immediately. Besides, it means the
+program never ends. This is undesirable, so whenever we use an iteration
+statement, we will have to be careful about the stopping condition for that
+loop.
 
 ```playground: while loop
 id: while-loop
@@ -136,6 +137,8 @@ default_code: |
 
 ```
 
+Note that the do-while structure requires a semicolon `;` after the `while`.
+
 ### for statement
 
 One of the most popular kind of loop is the `for` loop. There are two kind of
@@ -216,11 +219,11 @@ default_code: |
   }
 ```
 
-The code above should produce the result `0`, but instead will return a "random"
-result. You might get lucky and get `0`, but you could get any number. In some
-extreme cases it could even crash although that is unlikely. Whether this
-crashes instantly or causes errors later, it is wrong and likely to cause
-trouble.
+The code above should produce the result `0`, but instead will likely return a "random"
+result. It is actually Undefined Behaviour, so anything could happen including
+crashing there and then, although it is unlikely in this case. You might get
+lucky and get `0`, but you could get any result. Whether this crashes instantly
+or causes errors later, it is wrong and likely to cause trouble.
 
 This problem arises because there is a mistake in this code: the condition in
 the `for` loop should be `i < 4` instead of `i <= 4`. This is because we start
@@ -343,8 +346,8 @@ Try removing the `break` to see how it would change the result.
 `continue` is used with iteration statements (it can **not** be used in a
 `switch` statement). Instead of breaking out of the loop, it jumps to the next
 iteration of the loop. For a `while` or do-while loop it means jumping to the
-condition check. For a `for` loop it means jumping to the next iteration
-statement.
+condition check. For a `for` loop it means jumping to the iteration expression,
+which then proceeds to the condition check.
 
 Suppose we get some records from a few weather stations. The data is reported in
 a few arrays:
