@@ -150,7 +150,7 @@ The traditional for loop has 4 parts:
 
 ```playground: for loop 
 id: for-loop
-height: 250
+height: 180
 boilerplate_before: |
   #include <iostream>
   int main()
@@ -162,12 +162,138 @@ default_code: |
   int number{5};
   int factorial{1};
 
-  for (int i{1}; i <= number; ++i)
+  for(int i{1}; i <= number; ++i)
   {
     factorial *= i;
   }
 ```
 
+One reason this type of loop is so popular is that it separate clearly the
+different parts of the iteration:
+- The initialisation is executed once at the start of the loop. It tells what we
+  do before starting on the loop (like initialising a counter).
+- The condition is evaluated at the start of each iteration. It tells us whether
+  we should execute the loop body for this iteration (for instance testing if a
+  counter has reached a threshold).
+- The loop body is executed every iteration as long as the condition is true. It
+  is what the loop is about, what actual work it is meant to do.
+- The iteration expression is executed at the end of every execution of the loop
+  body. It is run as often as the loop body and could be made part of it, but
+  serves a different purpose: it is what we should do between each iteration of
+  the loop (such as incrementing a counter). It is optional and can be omitted.
+
+We will see right after the range-based for loop why this sometimes matters.
+
+#### Range-based for loop
+
+`for` loops are often used to iterate (go over) every element of a collection
+(for instance of an array). Doing this using a traditional [traditional for
+loop](#traditional-for-loop) sometimes leads to mistakes, because it requires to
+make sure that we keep the number of iterations exactly the same as the number
+of elements in the collection. If we get this wrong, we might miss an element,
+or worse, try to access an element that doesn't exist. This is called an
+"off-by-one" error and is famously one of the hardest thing in programming.
+
+```playground: array for loop 
+id: array-for-loop
+height: 180
+boilerplate_before: |
+  #include <array>
+  #include <iostream>
+  int main()
+  {
+boilerplate_after: |
+  std::cout << sum << std::endl;
+  }
+default_code: |
+  std::array<int, 4> numbers{0, 0, 0, 0};
+  int sum{0};
+
+  for(int i{0}; i <= 4; ++i)
+  {
+    sum += numbers[i];
+  }
+```
+
+The code above should produce the result `0`, but instead will return a "random"
+result. You might get lucky and get `0`, but you could get any number. In some
+extreme cases it could even crash although that is unlikely. This is because
+there is a mistake in this code: the condition in the `for` lopp should be `i <
+4` instead of `i <= 4`. This is because we start at index `0` and there are `4`
+elements, so we should access the elements at indices `0`, `1`, `2`, and `3`.
+The element at index `4` is past our array, and lands in likely uninitialised
+memeory where there could be any value.
+
+The range-based `for` loop helps with this in the cases where we want to go
+exactly over every element of a collection. Instead of using a counter we have
+to update, we give the range, and the compiler does the work, which reduces the
+risks of doing something wrong.
+
+```playground: array range for loop 
+id: array-range-for-loop
+height: 180
+boilerplate_before: |
+  #include <array>
+  #include <iostream>
+  int main()
+  {
+boilerplate_after: |
+  std::cout << sum << std::endl;
+  }
+default_code: |
+  std::array<int, 4> numbers{0, 0, 0, 0};
+  int sum{0};
+
+  for(int element : numbers)
+  {
+    sum += element;
+  }
+```
+
+Now this loop is safe. We don't specify how many iterations, so we can't get it
+wrong.
+
+As you can see, the syntax is slightly different. Instead of separating
+different parts with semicolons `;`, we use a colon `:` (which means "in"), but
+also, we no longer have to access inside the array `numbers` using an index: the
+range-based for loop gives us the elements of the array directly.
+
+The range-based for-loop also allows for an additional initialisation statement,
+like `if` allowed.
+
+Suppose we want to multiply each number by their index when
+computing a weighted sum:
+
+```playground: array range for loop with initialisation
+id: array-range-for-loop-init
+height: 220
+boilerplate_before: |
+  #include <array>
+  #include <iostream>
+  int main()
+  {
+boilerplate_after: |
+  std::cout << weightedSum << std::endl;
+  }
+default_code: |
+  std::array<int, 4> numbers{4, 5, 1, 8};
+  int weightedSum{0};
+
+  for(int index{0}; int element : numbers)
+  {
+    weightedSum += index * element;
+    ++index;
+  }
+```
+
+The [scope](07-statements.html#variable-scope) of `index` is limited to the `for`
+loop, making clear for the reader that they don't have to worry about it after
+the end of the loop.
+
+If you wonder why this doesn't exist for the `while` loop, it's mainly because a
+`while` loop with an initialisation would be very similar to a traditional `for`
+loop without an iteration expression.
+
 
 ### break and continue
 
@@ -178,100 +304,35 @@ but it can be used with all iteration statements.
 
 In a loop, it "breaks" out of the loop.
 
+Suppose we have an array of number, and we want to find the first number that is
+negative in that array.
+
 ```playground: break loop
 id: break-loop
-height: 340
+height: 280
 boilerplate_before: |
+  #include <array>
   #include <iostream>
   int main()
   {
 boilerplate_after: |
-  std::cout << indexOfSeven << std::endl;
+  std::cout << firstNegative << std::endl;
   }
 default_code: |
-  int number{17340729};
-  int indexOfSeven{-1};
-  int currentIndex{1};
+  std::array<int, 6> numbers{12, 45, -7, 8, -19, 3};
+  int firstNegative = 0;
 
-  while(number > 0)
+  for (int number : numbers)
   {
-    if(number % 10 == 7)
+    if (number < 0)
     {
-      indexOfSeven = currentIndex;
+      firstNegative = number;
       break;
     }
-    number /= 10;
-    ++currentIndex;
   }
 ```
 
-
-
-### break and continue
-
-#### break
-
-We already mentioned the keyword `break` when presenting the `switch` statement,
-but it can be used with all iteration statements.
-
-In a loop, it "breaks" out of the loop.
-
-```playground: break loop
-id: break-loop
-height: 340
-boilerplate_before: |
-  #include <iostream>
-  int main()
-  {
-boilerplate_after: |
-  std::cout << indexOfSeven << std::endl;
-  }
-default_code: |
-  int number{17340729};
-  int indexOfSeven{-1};
-  int currentIndex{1};
-
-  while(number > 0)
-  {
-    if(number % 10 == 7)
-    {
-      indexOfSeven = currentIndex;
-      break;
-    }
-    number /= 10;
-    ++currentIndex;
-  }
-```
-
-The code above looks for first (right-most) position digit `7` appears in the
-number `number`, and sets `indexOfSeven` to the index of that digit in the
-number, where `1` is the right-most digit, `2` the second to last, etc.
-
-- The main idea is to check each digit in order, from the right-most to the
-  left-most.
-- To do that, we will check the right-most digit, and if it is not a `7`, we
-  will discard it, by dividing the number by `10`.
-- To check the right-most digit, we will extract it. We do that by using the `%`
-  modulo operation, which gives us the remainder of a Euclidian division. In
-  this case we take the remainder of the division by `10`. It is "what is lost
-  when we divide the number by ten". So `number % 10` gives us the right-most
-  digit of `number`.
-- So if we read the code from top to bottom:
-  - We initialise `indexOfSeven` to `-1` which will be our code for "There is no
-    digit `7` in `number`".
-  - We initialise the `currentIndex` which will be the index of the digit we
-    will consider next.
-  - As long as (`while`) we have not exhausted all the digits of `number`:
-    - If the right-most digit is `7`:
-      - Set `indexOfSeven` to that index.
-      - And jump out of the loop to stop.
-    - Then, we discard the right-most number.
-    - Increment `currentIndex` as we are now ready to consider the next digit.
-
-Note that if we didn't `break` out of the loop, we could encounter another `7`
-in the number, and change `indexOfSeven` again. You can try it. The code would
-no longer find the right-most position of the digit `7` in the number, but the
-left-most instead.
+Try removing the `break` to see how it would change the result.
 
 #### continue
 
@@ -279,32 +340,89 @@ left-most instead.
 `switch` statement). Instead of breaking out of the loop, it jumps to the next
 condition check of the loop.
 
-Suppose we have run the previous program (the one that finds the index of the
-right-most digit `7` in a number) over a collection of numbers, and we now want
-to find the average of these indices: on average what is the index of the
-right-most occurrence of the digit `7` in a collection of numbers.
+Suppose we get some records from a few weather stations. The data is reported in
+a few arrays:
+- One indicating whether the station is online or offline (boolean).
+- One reporting the elevation of the station in meters.
+- One reporting the row rain percipitation in millimeters.
+- And finally a callibration offset for the rain measurement (in millimeters
+  too).
+
+We want to compute the accumulated net rain precipitation of only
+coastal/lowland stations. Of course, we want to skip offline stations too.
 
 ```playground: continue loop
 id: continue-loop
-height: 360
+height: 500
 boilerplate_before: |
+  #include <array>
   #include <iostream>
   int main()
   {
 boilerplate_after: |
-  std::cout << reversed << std::endl;
+  std::cout << coastalRainfall << std::endl;
   }
 default_code: |
-  std::array<int, 8> numbers{327, 128, 1703, 20859, 7538, 3773, 7983, 382};
-  std::array<int, 8> indices{1, -1, 3, -1, 4, 2, 4, -1};
+  bool isOnline[] = {true,  false, true,  true,  true,  true};
+  int elevation[] = {50,    20,    15,    850,   10,    95};
+  int rawRain[]   = {14,    30,    25,    40,    1,     18};
+  int offset[]    = {2,     0,     1,     3,     5,     2};
 
-  float indicesSum{0.0f};
-  int numberOfIndices{0};
+  int coastalRainfall = 0;
 
-  while (number > 0)
+  for (int i = 0; i < 6; i++)
   {
-    if(indice
+    if (!isOnline[i])
+      continue;
+    
+    if (elevation[i] > 200)
+      continue;
+    
+    int netRain = rawRain[i] - offset[i];
+    if (netRain <= 0)
+      continue;
+    
+    coastalRainfall += netRain;
   }
 ```
 
+We could avoid using `continue` and only use conditional (`if`), but it would be
+much harder to read:
 
+```playground: conditional loop
+id: continue-loop
+height: 380
+boilerplate_before: |
+  #include <array>
+  #include <iostream>
+  int main()
+  {
+boilerplate_after: |
+  std::cout << coastalRainfall << std::endl;
+  }
+default_code: |
+  bool isOnline[] = {true,  false, true,  true,  true,  true};
+  int elevation[] = {50,    20,    15,    850,   10,    95};
+  int rawRain[]   = {14,    30,    25,    40,    1,     18};
+  int offset[]    = {2,     0,     1,     3,     5,     2};
+
+  int coastalRainfall = 0;
+
+  for (int i = 0; i < 6; i++)
+  {
+    if(isOnline[i] &&
+      (elevation[i] <= 200) &&
+      (rawRain[i] - offset[i] > 0))
+    {
+      coastalRainfall += rawRain[i] - offset[i];
+    }
+  }
+```
+
+I think that the intent behind the code is clearer in the first version, using
+the `continue` than in the second one: the code says clearly "in such and such
+case, we skip to the next element". Also, the net rain is computed only once in
+the first, and twice in the second.
+
+It remains a matter of taste, but one has to consider how this scales when the
+code becomes much more complicated than these simple examples.

@@ -359,7 +359,8 @@ the condition to know which branch to follow, what instruction to execute next.
 
 In the past, what happened was that the whole ribbon would pause, wait for that
 condition to traverse the whole pipeline, and then restart pushing instructions
-from the correct branch in the now empty processor's pipeline.
+from the correct branch in the now empty processor's pipeline. There is more
+nuance to this, but let's call this good enough as a mental model.
 
 <svg width="100%">
   <line x1="-20" y1="80" x2="760" y2="80" stroke="var(--text)">
