@@ -22,11 +22,12 @@ The difference is that with a `while`, the body statement is executed as long as
 the condition expression is true, in a loop.
 
 This means that if the condition always evaluates to `true`, we get an infinite
-loop, from which the program would never escape. In some cases (made more rare
-with C++26), such loops are a contract violation: Undefined Behaviour, which
-means that anything can happen, including crashing the program immediately.
-This is undesirable, so whenever we use an iteration statement, we will have to
-be careful about the stopping condition for that loop.
+loop, from which the program would never escape. In some cases (loops with no
+side effects, or, since C++26, non-trivial loops with no side effects), infinite
+loops are Undefined Behaviour, which means that anything can happen, including
+crashing the program immediately. Besides, it means the program never ends. This
+is undesirable, so whenever we use an iteration statement, we will have to be
+careful about the stopping condition for that loop.
 
 ```playground: while loop
 id: while-loop
@@ -375,7 +376,7 @@ default_code: |
 
   int coastalRainfall {0};
 
-  for (int i {0}; i < 6; i++)
+  for (int i {0}; i < 6; ++i)
   {
     if (!isOnline[i])
       continue;
@@ -413,7 +414,7 @@ default_code: |
 
   int coastalRainfall {0};
 
-  for (int i {0}; i < 6; i++)
+  for (int i {0}; i < 6; ++i)
   {
     if(isOnline[i] &&
       (elevation[i] <= 200) &&

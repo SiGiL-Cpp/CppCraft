@@ -125,7 +125,7 @@ Note that `a`, which was declared in the scope above, was reachable inside the
 compound statement. Its scope spans the whole exercise block, so it is
 accessible. You can change the last line to `a = 2;` and see that would work.
 
-````pitfall: Name hiding
+````pitfall: Variable shadowing
 If we were to declare in the same scope two variables with the same name, we
 would face an error:
 
@@ -148,8 +148,8 @@ But since the compound statement opens a new scope, we can declare inside of it
 variables that have the same name as variables in the enclosing scope (as it is
 no longer the same scope):
 
-```playground: Variable Name Hiding
-id: variable-name-hiding
+```playground: Variable Shadowing
+id: variable-shadowing
 height: 180
 boilerplate_before: |
   #include <iostream>
@@ -240,8 +240,9 @@ scope limited to the `if` statement.
 ### else clause
 
 `if` statements can also have an `else` clause. The `else` clause has a
-conditional body statement similar to the `if`'s. This statement is executed
-only if the `if`'s condition expression evaluates to `false`.
+conditional body statement similar to the `if`'s (which also intruduces its own
+scope). This statement is executed only if the `if`'s condition expression
+evaluates to `false`.
 
 ```cpp
 if(currentSpeed > 0)
@@ -911,7 +912,7 @@ branches on such values always favour a specific outcome, and predict
 accordingly (until the user changes the setting, at which point the prediction
 will be wrong a few times before revising its prediction).
 
-Every time we guess correctly, the cost of branching is 0.
+Every time we guess correctly, the cost of branching is almost 0.
 
 <svg width="100%">
 <line x1="-20" y1="80" x2="760" y2="80" stroke="var(--text)">
@@ -2253,9 +2254,9 @@ attributes `[[likely]]` and `[[unlikely]]`.
 
 This is an advanced tool for very specific cases, not something to use
 everywhere. The compiler is free to ignore it: it's only a hint. But also, by
-getting it wrong, we can really damage the performances. Code evolves, and it is
-not so unlikely that the attribute could remain when the probabilities change,
-making what is correct today wrong tomorrow.
+getting it wrong, we can really damage the performances. Code evolves, and the
+attribute could easily remain when the probabilities have change, making what is
+correct today wrong tomorrow.
 
 In an `if` statement, the attribute comes after the condition, before the body.
 In an `else` clause, it comes right after the `else`. Confusingly, in a
