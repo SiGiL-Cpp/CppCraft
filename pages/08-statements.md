@@ -187,7 +187,7 @@ We will see right after the range-based for loop why this sometimes matters.
 #### Range-based for loop
 
 `for` loops are often used to iterate (go over) every element of a collection
-(for instance of an array). Doing this using a traditional [traditional for
+(for instance of an array). Doing this using a [traditional for
 loop](#traditional-for-loop) sometimes leads to mistakes, because it requires to
 make sure that we keep the number of iterations exactly the same as the number
 of elements in the collection. If we get this wrong, we might miss an element,
@@ -262,7 +262,7 @@ also, we no longer have to access inside the array `numbers` using an index: the
 range-based for loop gives us the elements of the array directly.
 
 The range-based for-loop also allows for an additional initialisation statement,
-like `if` allowed.
+just like `if` does.
 
 Suppose we want to multiply each number by their index when
 computing a weighted sum:
@@ -323,7 +323,7 @@ boilerplate_after: |
   }
 default_code: |
   std::array<int, 6> numbers{12, 45, -7, 8, -19, 3};
-  int firstNegative = 0;
+  int firstNegative {0};
 
   for (int number : numbers)
   {
@@ -349,7 +349,7 @@ Suppose we get some records from a few weather stations. The data is reported in
 a few arrays:
 - One indicating whether the station is online or offline (boolean).
 - One reporting the elevation of the station in meters.
-- One reporting the raw rain percipitation in millimeters.
+- One reporting the raw rain precipitation in millimeters.
 - And finally a calibration offset for the rain measurement (in millimeters
   too).
 
@@ -368,14 +368,14 @@ boilerplate_after: |
   std::cout << coastalRainfall << std::endl;
   }
 default_code: |
-  bool isOnline[] = {true,  false, true,  true,  true,  true};
-  int elevation[] = {50,    20,    15,    850,   10,    95};
-  int rawRain[]   = {14,    30,    25,    40,    1,     18};
-  int offset[]    = {2,     0,     1,     3,     5,     2};
+  std::array<bool, 6> isOnline {true,  false, true,  true,  true,  true};
+  std::array<int, 6> elevation {50,    20,    15,    850,   10,    95};
+  std::array<int, 6> rawRain   {14,    30,    25,    40,    1,     18};
+  std::array<int, 6> offset    {2,     0,     1,     3,     5,     2};
 
-  int coastalRainfall = 0;
+  int coastalRainfall {0};
 
-  for (int i = 0; i < 6; i++)
+  for (int i {0}; i < 6; i++)
   {
     if (!isOnline[i])
       continue;
@@ -383,7 +383,7 @@ default_code: |
     if (elevation[i] > 200)
       continue;
     
-    int netRain = rawRain[i] - offset[i];
+    int netRain {rawRain[i] - offset[i]};
     if (netRain <= 0)
       continue;
     
@@ -406,14 +406,14 @@ boilerplate_after: |
   std::cout << coastalRainfall << std::endl;
   }
 default_code: |
-  bool isOnline[] = {true,  false, true,  true,  true,  true};
-  int elevation[] = {50,    20,    15,    850,   10,    95};
-  int rawRain[]   = {14,    30,    25,    40,    1,     18};
-  int offset[]    = {2,     0,     1,     3,     5,     2};
+  std::array<bool, 6> isOnline {true,  false, true,  true,  true,  true};
+  std::array<int, 6> elevation {50,    20,    15,    850,   10,    95};
+  std::array<int, 6> rawRain   {14,    30,    25,    40,    1,     18};
+  std::array<int, 6> offset    {2,     0,     1,     3,     5,     2};
 
-  int coastalRainfall = 0;
+  int coastalRainfall {0};
 
-  for (int i = 0; i < 6; i++)
+  for (int i {0}; i < 6; i++)
   {
     if(isOnline[i] &&
       (elevation[i] <= 200) &&

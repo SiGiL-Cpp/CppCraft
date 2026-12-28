@@ -895,11 +895,11 @@ the right one), and continues to cram it in the processor's pipeline along the
 condition evaluation.
 - If it guessed right, that's perfect: no time has been wasted, the execution
   simply continues.
-- If it was wrong, these processors have a specific mechanism that allows to
-  "roll back" these instructions from the wrong branch that had their execution
-  started. It's super-fast, and yields an empty pipeline as if nothing had
-  happened. Then we start refilling that pipeline with the correct instructions
-  from the selected branch.
+- If it was wrong, these processors have a specific mechanism that allows them
+  to "roll back" these instructions from the wrong branch that had their
+  execution started. It's super-fast, and yields an empty pipeline as if nothing
+  had happened. Then we start refilling that pipeline with the correct
+  instructions from the selected branch.
 
 This is much faster than the previous method, especially as processors are
 really good at predicting correctly. Many conditions are skewed one way or
@@ -2282,7 +2282,7 @@ Like the `if` it has a condition expression (which can also be a simple
 declaration), but instead of converting it to a boolean value, it compares the
 value of the expression against several options provided as "labels". But here is
 our first sharp edge: the value of that expression must be an integral or
-enumeration type, or a type that can implicitly convert into one of these tyoes.
+enumeration type, or a type that can implicitly convert into one of these types.
 `int`, `char`, `bool`, or an `enum` value that we will see later, but no
 character string, no floating-point.
 
@@ -2304,7 +2304,7 @@ It is easy to forget and can lead to puzzling errors.
 ````
 
 ```cpp
-int result = 0;
+int result{0};
 
 switch(a)
 {
@@ -2407,7 +2407,7 @@ in the next chapter.
   - If the expression is omitted, it is a **null statement**.
 - Several statements can be grouped as one **compound statement** by wrapping
   them between curly braces `{` `}`.
-- **Selection statements** (`if`, `switch`) allow to conditionally skip one or
+- **Selection statements** (`if`, `switch`) allow skipping conditionally one or
   several statements.
   - These forks in the flow of execution of the program are called
     **branching** and play an important role in the software performance
