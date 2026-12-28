@@ -433,3 +433,29 @@ the first, and twice in the second.
 It remains a matter of taste, but one has to consider how this scales when the
 code becomes much more complicated than these simple examples.
 
+##
+There are still more statements, but we will add them later as needed. We have
+enough vocabulary for now to do what we want to.
+
+````recap
+- The code is made of statements.
+- **Declaration statements** introduce new "identifiers" (typically variables).
+- An [expression](06-expressions.html) followed by a semicolon `;` is an
+  **expression statement**.
+  - If the expression is omitted, it is a **null statement**.
+- Several statements can be grouped as one **compound statement** by wrapping
+  them between curly braces `{` `}`.
+- **Selection statements** (`if`, `switch`) allow skipping conditionally one or
+  several statements.
+  - These forks in the flow of execution of the program are called
+    **branching** and play an important role in the software performance
+    management and the hardware design.
+- **Iteration statements** (`while`, do-while, `for`, range-based `for`) create
+  loops where a piece of code is repeated as long as a condition verified.
+  - If that condition never evaluates to `false`, the program ends-up trapped in
+    the loop (infinite loop) and never ends.
+  - `break` and `continue` give us more options to customise the flow of
+    execution.
+
+````
+
