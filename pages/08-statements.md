@@ -63,6 +63,33 @@ body statement. The expression statement inside the compound statement will add
 
 What would happen if `i` was initialised to `0` instead of `1`?
 
+Since `i` gets incremented by `i * 2`, if `i` is `0`, it is never incremented,
+and remains `0` forever. It creates an infinite loop.
+
+````pitfall: Null statement
+In the previous chapter, we mentioned that the null statement can be hurtful,
+and a common mistake is to add a semicolon at the end of the
+condition-expression of a while.
+
+```cpp
+int i{1};
+
+while(i < 42);
+{
+  i += i * 2;
+}
+```
+
+This would be interpreted as a `while` with a null statement as its body
+statement, followed by a separate compound statement. As a result, the loop
+would:
+- Check whether `i` is lower than `42`, which would be true
+- Since the condition is verified it would run the body statement
+  - The body statement is only `;`, so nothing happens.
+- The loop iteration is complete, we loop back to testing the condition `i <
+  42`, which is still true.
+````
+
 ### do-while statements
 
 The `while` statement starts with testing the condition expression. Sometimes,
@@ -141,7 +168,7 @@ Note that the do-while structure requires a semicolon `;` after the `while`.
 
 ### for statement
 
-One of the most popular kind of loop is the `for` loop. There are two kind of
+One of the most popular kind of loops is the `for` loop. There are two kinds of
 `for` loops: the traditional for loop, and the ranged-based for loop.
 
 #### Traditional for loop
@@ -187,6 +214,51 @@ different parts of the iteration:
   the loop (such as incrementing a counter). It is optional and can be omitted.
 
 We will see right after the range-based for loop why this sometimes matters.
+
+````aside: Null statement
+We mentioned previously that the null statement can sometimes be useful.
+
+Suppose we have a character string (a bit of text) that contains two
+informations, separated by a comma. For instance: "[first name],[last name]",
+and we want to only get the second part, so we want to find the index of the
+comma in the string.
+
+We could do this:
+```cpp
+std::string text{"Albert,Einstein"};
+size_t index{0};
+
+for(;(index < text.size()) && (text[index] != ','); ++index)
+  ;
+```
+
+- `std::string` is a type provided by the standard library for simple strings.
+- The `index` is initialised to `0`.
+- Then we use a for loop to iterate over the characters of the string.
+  - The for loop doesn't use the initialisation statement, which is left empty.
+    This is why there is a semicolon `;` right after the opening parenthesis. It
+    is a null statement.
+    - The reason for having `index` declared before the `for` loop is the scope.
+      If it was defined in the initialisation statement of the `for` loop, it
+      would go out of scope (would become inaccessible, and in this case, also
+      cease to exist) as soon as the loop ends, so we could not retrieve it.
+  - The the condition expression tests two things:
+    - First, `(index < text.size())` test that the index doesn't go past the end
+      of the string.
+    - Second, `(text[index] != ',')` checks whether the character at the current
+      index is a commo.
+    - The two conditions are combined using a logical "and" `&&`: if one of them
+      is false, the result if the combination is `false` and the loop stops.
+  - Finally, the iteration expression increments the index so that we consider
+    the next character in the next iteration of the loop.
+- At the end of the loop, `index` is either the index of the first character `,`
+  in the text, or the same as `text.size()` if there was no comma in the text.
+
+In this case, the null statement is used twice, deliberately. A first time
+because we don't want to use the initialisation statement of the `for` loop, and
+a second as the body statement of the loop, as it is enough to just increment
+the `index`.
+````
 
 #### Range-based for loop
 
@@ -265,8 +337,8 @@ different parts with semicolons `;`, we use a colon `:` (which means "in"), but
 also, we no longer have to access inside the array `numbers` using an index: the
 range-based for loop gives us the elements of the array directly.
 
-The range-based for-loop also allows for an additional initialisation statement,
-just like `if` does.
+The range-based for-loop also allows for an additional initialisation statement
+since C==20, just like `if` does.
 
 Suppose we want to multiply each number by their index when
 computing a weighted sum:
@@ -355,7 +427,7 @@ a few arrays:
 - One reporting the elevation of the station in meters.
 - One reporting the raw rain precipitation in millimeters.
 - And finally a calibration offset for the rain measurement (in millimeters
-  too).
+  too). Only the raw rain past this offset is taken into acconut.
 
 We want to compute the accumulated net rain precipitation of only
 coastal/lowland stations. Of course, we want to skip offline stations too.
@@ -419,19 +491,19 @@ default_code: |
 
   for (int i {0}; i < 6; ++i)
   {
-    if(isOnline[i] &&
+    if(int netRain {rawRain[i] - offset[i]};
+      isOnline[i] &&
       (elevation[i] <= 200) &&
-      (rawRain[i] - offset[i] > 0))
+      (netRain > 0))
     {
-      coastalRainfall += rawRain[i] - offset[i];
+      coastalRainfall += netRain;
     }
   }
 ```
 
 I think that the intent behind the code is clearer in the first version, using
 the `continue` than in the second one: the code says clearly "in such and such
-case, we skip to the next element". Also, the net rain is computed only once in
-the first, and twice in the second.
+case, we skip to the next element". 
 
 It remains a matter of taste, but one has to consider how this scales when the
 code becomes much more complicated than these simple examples.
@@ -442,21 +514,22 @@ enough vocabulary for now to do what we want to.
 
 ````recap
 - The code is made of statements.
-- **Declaration statements** introduce new "identifiers" (typically variables).
-- An [expression](06-expressions.html) followed by a semicolon `;` is an
-  **expression statement**.
-  - If the expression is omitted, it is a **null statement**.
-- Several statements can be grouped as one **compound statement** by wrapping
-  them between curly braces `{` `}`.
-- **Selection statements** (`if`, `switch`) allow skipping conditionally one or
-  several statements.
-  - These forks in the flow of execution of the program are called
-    **branching** and play an important role in the software performance
-    management and the hardware design.
+  - **Declaration statements** introduce new "identifiers" (typically variables).
+  - An [expression](06-expressions.html) followed by a semicolon `;` is an
+    **expression statement**.
+    - If the expression is omitted, it is a **null statement**.
+  - Several statements can be grouped as one **compound statement** by wrapping
+    them between curly braces `{` `}`.
+  - **Selection statements** (`if`, `switch`) allow skipping conditionally one or
+    several statements.
+    - These forks in the flow of execution of the program are called
+      **branching** and play an important role in the software performance
+      management and the hardware design.
 - **Iteration statements** (`while`, do-while, `for`, range-based `for`) create
-  loops where a piece of code is repeated as long as a condition verified.
+  loops where a piece of code is repeated as long as a condition is verified.
   - If that condition never evaluates to `false`, the program ends-up trapped in
     the loop (infinite loop) and never ends.
+  - Loops are also branching the flow of execution.
   - `break` and `continue` give us more options to customise the flow of
     execution.
 

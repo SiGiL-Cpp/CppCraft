@@ -192,11 +192,7 @@ The condition must be placed between parentheses `(` `)` that follow the `if`.
 The condition is "contextually" converted to a boolean value.
 
 The body statement that is executed only if the condition is `true` may
-or may not be a compound statement. Regardless, the body statement has its own scope.
-The `if` statement itself introduces its own scope from the `if` to the end of
-its body statement, so an `if` introduces at least two scopes:
-- An outer scope spanning the whole `if` statement.
-- Another scope for the body statement.
+or may not be a compound statement. 
 
 ```cpp
 if(a > 100)
@@ -237,7 +233,7 @@ In this example, the initialisation statement allows computing `calc` only once
 and reusing its value in the conditional body statement, while keeping its
 scope limited to the `if` statement.
 
-### else clause
+#### else clause
 
 `if` statements can also have an `else` clause. The `else` clause has a
 conditional body statement similar to the `if`'s (which also introduces its own
@@ -285,6 +281,26 @@ else
     result = 3;
 }
 ```
+
+````aside: Scopes
+
+It is worth noting that whether the body statements of the `if` or of the `else`
+are compound statements or not, they introduce their own scope.
+
+In fact, there are two to three different scopes:
+- An outer scope for the `if` itself: variables declared in the initialisation
+  statement or condition expression become inaccessible after the `if` statement
+  is closed (after the `else` clause if there is one).
+- The `if` body statement has its own scope, even if it is **not** a compound
+  statement. Even without curly braces `{` `}`, it behaves as if there were.
+- Optionally, the `else` clause, if present, has also its own scope for its body
+  statement, even without braces, like for the `if`.
+
+There is an exception to the [variable shadowing](#pitfall-variable-shadowing)
+rule, though. Two variables with the same name, one in the outer scope, the
+other either in the `if` or `else` body statements will not compile and generate
+an error.
+````
 
 ### Branching
 
@@ -889,7 +905,7 @@ instructions, since 0 other instructions are processed while it traverses the
 pipeline, instead of 4.
 
 Nowadays, this has changed. Modern processors have something called "branch
-prediction". There are different quality of branch prediction, but the general
+prediction". There are different qualities of branch prediction, but the general
 principle is as follows: instead of stalling, emptying the pipeline while the
 condition goes through, and restarting, it takes one branch (trying to predict
 the right one), and continues to cram it in the processor's pipeline along the
@@ -905,7 +921,7 @@ condition evaluation.
 This is much faster than the previous method, especially as processors are
 really good at predicting correctly. Many conditions are skewed one way or
 another. For instance, we usually expect errors to be exceptional occurrences.
-We will still check for errors often, but with the expectation that is should
+We will still check for errors often, but with the expectation that it should
 generally pass the check. As another example, configuration values are usually
 very stable, changing only very rarely. The branch predictor can memorise that
 branches on such values always favour a specific outcome, and predict
@@ -2255,8 +2271,8 @@ attributes `[[likely]]` and `[[unlikely]]`.
 This is an advanced tool for very specific cases, not something to use
 everywhere. The compiler is free to ignore it: it's only a hint. But also, by
 getting it wrong, we can really damage the performances. Code evolves, and the
-attribute could easily remain when the probabilities have change, making what is
-correct today wrong tomorrow.
+attribute could easily remain when the probabilities have changed, making what
+is correct today wrong tomorrow.
 
 In an `if` statement, the attribute comes after the condition, before the body.
 In an `else` clause, it comes right after the `else`. Confusingly, in a
@@ -2283,9 +2299,8 @@ Like the `if` it has a condition expression (which can also be a simple
 declaration), but instead of converting it to a boolean value, it compares the
 value of the expression against several options provided as "labels". But here is
 our first sharp edge: the value of that expression must be an integral or
-enumeration type, or a type that can implicitly convert into one of these types.
-`int`, `char`, `bool`, or an `enum` value that we will see later, but no
-character string, no floating-point.
+enumeration type. `int`, `char`, `bool`, or an `enum` value that we will see
+later, but no character string, no floating-point.
 
 There are two types of labels:
 - `case`, followed by a constant expression. If the condition expression
@@ -2333,9 +2348,8 @@ we mentioned before: because `break` was forgotten, execution continues, and
 overwrites `result`. Observing this program, it will look as if `case 20` is
 inexplicably ignored, yielding instead the result expected for `case 40`.
 
-Most compilers will issue a "warning" in such case. Although warnings are usually
-non-blocking (unless explicitly configured to be treated as errors), it can
-save a lot of time to pay attention to them.
+With some configuration, the compiler could issue a "warning" in such case, but
+it can easily be overlooked.
 
 `case 40` has a break, and will thus safely jump outside of the `switch` after
 setting `result` to `2`.
@@ -2370,7 +2384,7 @@ scaling) to transform the tested value into a convenient index.
 For the example above, it could for instance subtract 20 and divide by 20. `case
 20` becomes index `0`, `case 40` index `1`, `case 80` index `3`, and `case 100`
 index `4`. Instead of comparing `a` with many different values, we can compute
-that index (`(a - 20) / 20`), and make only one comparison:
+that index (`(a - 20) / 20`), and make only two comparisons:
 - index 0: is `a` exactly `20`? If yes, then jump to `case 20`, otherwise, jump
   to `default`.
 - index 1: is `a` exactly `40`? If yes, then jump to `case 40`, otherwise, jump
@@ -2389,7 +2403,7 @@ quickly towards the right test for cases where the `case` values are sparse.
 
 Floating points are [too treacherous](./01-data.html#bytes-as-floating-point-)
 to survive reliably such clever manipulations. Consider for instance that 
-`0.1f + 0.2f` is **not** equal to `0.3f`. It would be very error-prone.
+`0.1f + 0.6f` is **not** equal to `0.7f`. It would be very error-prone.
 
 Strings have their own challenge. They are inherently arrays (many characters),
 making value comparison more involved than for single values.
