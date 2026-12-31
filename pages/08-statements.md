@@ -22,13 +22,24 @@ The difference is that with a `while`, the body statement is executed as long as
 the condition expression is true, in a loop.
 
 This means that if the condition always evaluates to `true`, we get an infinite
-loop, from which the program would never escape. In some cases (loops with no
-side effects before C++26, or, since C++26, only non-trivial loops with no side
-effects), infinite loops are Undefined Behaviour, which means that anything can
-happen, including crashing the program immediately. Besides, it means the
-program never ends. This is undesirable, so whenever we use an iteration
-statement, we will have to be careful about the stopping condition for that
-loop.
+loop, from which the program would never escape.
+
+````pitfall> Some infinite loops are Undefined Behaviour
+Before C++26, infinite loops with no side-effects (i.e. what happens in the loop
+doesn't leave any visible outcome) were all "Undefined Behaviour". Since C++26,
+only the "non-trivial" intinite loops with no side-effects are Undefined
+Behaviour.
+
+Undefined Behaviour (UB) is not just that the program hangs forever, trapped in
+the infinite loop. It means that **anything** can happen. It could crash
+instantly, or, as John F. Woods has it, it could ["make demons fly out of your
+nose"](http://catb.org/jargon/html/N/nasal-demons.html).
+
+````
+
+Whether it is Undefined Behaviour or "only" hanging forver, it is usually
+undesirable, so whenever we use an iteration statement, we will have to be
+careful about the stopping condition for that loop.
 
 ```playground: while loop
 id: while-loop
@@ -174,7 +185,7 @@ Note that the do-while structure requires a semicolon `;` after the `while`.
 ### for statement
 
 One of the most popular kinds of loops is the `for` loop. There are two kinds of
-`for` loops: the traditional for loop, and the ranged-based for loop.
+`for` loops: the traditional for loop, and the range-based for loop.
 
 #### Traditional for loop
 

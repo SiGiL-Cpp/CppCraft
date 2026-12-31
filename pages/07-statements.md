@@ -2366,10 +2366,10 @@ desired, which removes the warning.
 Any other value will go to the `default` case, setting `result` to `16`.
 
 ````aside> Why is it so finicky?
-As often, there is a good reason for these constraints. The reason is that the
-very point of a `switch` statement is to be more efficient than an `if`/`else
-if`/`else` sequence, most of the time, ideally by minimising the amount of
-[branching](#branching).
+The `switch` can only accept integral or enumeration types in its condition for
+a good reason. The reason is that the very point of a `switch` statement is to
+be more efficient than an `if`/`else if`/`else` sequence, most of the time,
+ideally by minimising the amount of [branching](#branching).
 
 One technique to make the `switch` more efficient than a series of `if`/`else
 if`/`else` uses `jump tables`. A jump table is an array containing the different
@@ -2379,7 +2379,7 @@ Instead of testing each value one by one, the compiler uses the value tested
 (the value of the condition expression) as an index into the jump table.
 
 If the values are small and contiguous they are used directly, but even when
-they aren't the compiler can use simple linear arithmetic (offsetting,
+they aren't the compiler can use simple linear arithmetic (e.g. offsetting,
 scaling) to transform the tested value into a convenient index.
 
 For the example above, it could for instance subtract 20 and divide by 20. `case

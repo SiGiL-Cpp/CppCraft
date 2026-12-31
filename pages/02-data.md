@@ -197,7 +197,7 @@ possibilities are seemingly endless. Here are a few examples:
   - A 32-bit (4 Byte) float can hold 8,388,608 different values per exponent
     band (where our 8-bit representation could only hold 8).
   - It can represent the value 2<sup>-149</sup> which is roughly 1.4&times;10<sup>-45</sup>.
-  - It can also represent a value that is about 2.43&times;10<sup>73</sup>.
+  - It can also represent a value that is about 3.4&times;10<sup>38</sup>.
   - A 64-bit (8 Byte) floating-point number has 4,503,599,627,370,496 values
     per exponent band.
   - It can hold values as small as about 4.94&times;10<sup>-324</sup> and as
@@ -220,7 +220,7 @@ possibilities are seemingly endless. Here are a few examples:
     means more packed booleans (32 or 64 boolean values at once).
 
 - Characters nowadays use variable length encoding, usually UTF-8, with between
-  1 and 4 Bytes per character .
+  1 and 4 Bytes per character.
 
 That's a lot of numbers to play with. Mostly, enough for our purpose. But one
 reason we want such enormous ranges of numbers is also that we need room for

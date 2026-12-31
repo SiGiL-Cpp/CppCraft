@@ -7,7 +7,7 @@ next: "02-data"
 # 01 - Data (1/2)
 
 At the core, a computer is a glorified calculator. It manipulates numbers. This
-means that whether we browse videos online, listen for music, or play a
+means that whether we browse videos online, listen to music, or play a
 multiplayer game, all we see is built off numbers.
 
 Building a robust understanding of this simple idea will be useful as we explore
