@@ -333,7 +333,7 @@ per second and 20,000 times per seconds, that's sound.
 So a series of values, each representing how much to pull or push the magnet,
 allows to represent exactly this movement.
 
-There have been several formats over time. In some old format, we use an
+There have been several formats over time. In some old formats, we use an
 unsigned 8-bit value. `0` means pulling the membrane as far as it goes, and
 `255` pushing it as far as it goes the other way, with `128` representing the
 position where the membrane is at rest.

@@ -297,9 +297,10 @@ In fact, there are two to three different scopes:
   statement, even without braces, like for the `if`.
 
 There is an exception to the [variable shadowing](#pitfall-variable-shadowing)
-rule, though. Two variables with the same name, one in the `if`'s intialisation
-or condition, the other either in the `if` or `else` body statements will not
-compile and generate an error.
+rule, though. Two variables with the same name, one in the `if`'s
+initialisation or condition, the other either in the `if` or `else` body
+statements will not compile and generate an error.
+
 ````
 
 ### Branching
@@ -2396,7 +2397,8 @@ that index (`(a - 20) / 20`), and make only two comparisons:
   jump to `default`.
 - any other index: jump to default.
 
-We will return to this later, when we have learned two other notions.
+We will return to this later, when we have learned two other notions in the
+comming chapters.
 
 There are other tricks for different cases, such as using dichotomy to converge
 quickly towards the right test for cases where the `case` values are sparse.

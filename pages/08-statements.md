@@ -313,7 +313,7 @@ exactly over every element of a collection. Instead of using a counter we have
 to update, we give the range, and the compiler does the work, which reduces the
 risks of doing something wrong.
 
-```playground: array range for loop 
+```playground: array range-based for loop 
 id: array-range-for-loop
 height: 180
 boilerplate_before: |
@@ -348,7 +348,7 @@ since C++20, just like `if` does.
 Suppose we want to multiply each number by their index when
 computing a weighted sum:
 
-```playground: array range for loop with initialisation
+```playground: array range-based for loop with initialisation
 id: array-range-for-loop-init
 height: 220
 boilerplate_before: |
@@ -420,11 +420,11 @@ Try removing the `break` to see how it would change the result.
 
 #### continue
 
-`continue` is used with iteration statements (it can **not** be used in a
-`switch` statement). Instead of breaking out of the loop, it jumps to the next
-iteration of the loop. For a `while` or do-while loop it means jumping to the
-condition check. For a `for` loop it means jumping to the iteration expression,
-which then proceeds to the condition check.
+`continue` is used with iteration statements only (contrary to `break` which
+could also be used to jump out of a `switch` statements). Instead of breaking
+out of the loop, it jumps to the next iteration of the loop. For a `while` or
+do-while loop it means jumping to the condition check. For a `for` loop it means
+jumping to the iteration expression, which then proceeds to the condition check.
 
 Suppose we get some records from a few weather stations. The data is reported in
 a few arrays:
@@ -600,6 +600,7 @@ enough vocabulary for now to do what we want to.
   - Loops are also branching the flow of execution.
   - `break` and `continue` give us more options to customise the flow of
     execution.
-
+- Selection and iteration statements usually introduce their own scopes, even
+  without curly brackets `{` `}`.
 ````
 
