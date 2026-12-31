@@ -88,6 +88,11 @@ would:
   - The body statement is only `;`, so nothing happens.
 - The loop iteration is complete, we loop back to testing the condition `i <
   42`, which is still true.
+- The next iteration is the same, and the loop never ends. The compound
+  statement below is never reached.
+
+This type of mistake can be hard to find as the compiler might not issue a
+warning (at the time of writing, clang does, but GCC and msvc don't).
 ````
 
 ### do-while statements
@@ -168,7 +173,7 @@ Note that the do-while structure requires a semicolon `;` after the `while`.
 
 ### for statement
 
-One of the most popular kind of loops is the `for` loop. There are two kinds of
+One of the most popular kinds of loops is the `for` loop. There are two kinds of
 `for` loops: the traditional for loop, and the ranged-based for loop.
 
 #### Traditional for loop
@@ -213,20 +218,20 @@ different parts of the iteration:
   serves a different purpose: it is what we should do between each iteration of
   the loop (such as incrementing a counter). It is optional and can be omitted.
 
-We will see right after the range-based for loop why this sometimes matters.
+We will see later in this chapter why this sometimes matters.
 
 ````aside: Null statement
 We mentioned previously that the null statement can sometimes be useful.
 
 Suppose we have a character string (a bit of text) that contains two
-informations, separated by a comma. For instance: "[first name],[last name]",
-and we want to only get the second part, so we want to find the index of the
-comma in the string.
+pieces of information, separated by a comma. For instance: "[first name],[last
+name]", and we want to only get the second part, so we want to find the index of
+the comma in the string.
 
 We could do this:
 ```cpp
 std::string text{"Albert,Einstein"};
-size_t index{0};
+std::size_t index{0};
 
 for(;(index < text.size()) && (text[index] != ','); ++index)
   ;
@@ -242,13 +247,13 @@ for(;(index < text.size()) && (text[index] != ','); ++index)
       If it was defined in the initialisation statement of the `for` loop, it
       would go out of scope (would become inaccessible, and in this case, also
       cease to exist) as soon as the loop ends, so we could not retrieve it.
-  - The the condition expression tests two things:
-    - First, `(index < text.size())` test that the index doesn't go past the end
-      of the string.
+  - The condition expression tests two things:
+    - First, `(index < text.size())` tests that the index doesn't go past the
+      end of the string.
     - Second, `(text[index] != ',')` checks whether the character at the current
-      index is a commo.
+      index is a comma.
     - The two conditions are combined using a logical "and" `&&`: if one of them
-      is false, the result if the combination is `false` and the loop stops.
+      is false, the result of the combination is `false` and the loop stops.
   - Finally, the iteration expression increments the index so that we consider
     the next character in the next iteration of the loop.
 - At the end of the loop, `index` is either the index of the first character `,`
@@ -338,7 +343,7 @@ also, we no longer have to access inside the array `numbers` using an index: the
 range-based for loop gives us the elements of the array directly.
 
 The range-based for-loop also allows for an additional initialisation statement
-since C==20, just like `if` does.
+since C++20, just like `if` does.
 
 Suppose we want to multiply each number by their index when
 computing a weighted sum:
@@ -427,7 +432,7 @@ a few arrays:
 - One reporting the elevation of the station in meters.
 - One reporting the raw rain precipitation in millimeters.
 - And finally a calibration offset for the rain measurement (in millimeters
-  too). Only the raw rain past this offset is taken into acconut.
+  too). Only the raw rain past this offset is taken into account.
 
 We want to compute the accumulated net rain precipitation of only
 coastal/lowland stations. Of course, we want to skip offline stations too.
@@ -468,10 +473,10 @@ default_code: |
 ```
 
 We could avoid using `continue` and only use conditional (`if`), but it would be
-much harder to read:
+harder to read:
 
 ```playground: conditional loop
-id: continue-loop
+id: no-continue-loop
 height: 380
 boilerplate_before: |
   #include <array>
@@ -508,6 +513,69 @@ case, we skip to the next element".
 It remains a matter of taste, but one has to consider how this scales when the
 code becomes much more complicated than these simple examples.
 
+````aside: The benefit of the traditional for loop and its iteration expression
+We promised earlier to look at why the separation of every part of the loop in
+the traditional `for` loop is sometimes beneficial.
+
+`continue` statements are a good example.
+
+Consider the example above, written with the `continue` statements. Writing it
+as a `while` loop instead would be cumbersome:
+
+```playground: continue while loop
+id: continue-while-loop
+height: 500
+boilerplate_before: |
+  #include <array>
+  #include <iostream>
+  int main()
+  {
+boilerplate_after: |
+  std::cout << coastalRainfall << std::endl;
+  }
+default_code: |
+  std::array<bool, 6> isOnline {true,  false, true,  true,  true,  true};
+  std::array<int, 6> elevation {50,    20,    15,    850,   10,    95};
+  std::array<int, 6> rawRain   {14,    30,    25,    40,    1,     18};
+  std::array<int, 6> offset    {2,     0,     1,     3,     5,     2};
+
+  int coastalRainfall {0};
+  int i{0};
+
+  while (i < 6)
+  {
+    if (!isOnline[i])
+    {
+      ++i;
+      continue;
+    }
+    
+    if (elevation[i] > 200)
+    {
+      ++i;
+      continue;
+    }
+    
+    int netRain {rawRain[i] - offset[i]};
+    if (netRain <= 0)
+    {
+      ++i;
+      continue;
+    }
+    
+    coastalRainfall += netRain;
+    ++i;
+  }
+```
+
+We had to repeat `++i` in every path that hits a `continue`. Not only is this
+somewhat troublesome to write, but it is also very error-prone. Any omission
+would likely cause an infinite loop. The `for` loop, having the iteration
+expression specified separately avoids this problem: all execution paths will
+evaluate it for every iteration.
+
+````
+
 ##
 There are still more statements, but we will add them later as needed. We have
 enough vocabulary for now to do what we want to.
@@ -527,7 +595,7 @@ enough vocabulary for now to do what we want to.
       management and the hardware design.
 - **Iteration statements** (`while`, do-while, `for`, range-based `for`) create
   loops where a piece of code is repeated as long as a condition is verified.
-  - If that condition never evaluates to `false`, the program ends-up trapped in
+  - If that condition never evaluates to `false`, the program ends up trapped in
     the loop (infinite loop) and never ends.
   - Loops are also branching the flow of execution.
   - `break` and `continue` give us more options to customise the flow of

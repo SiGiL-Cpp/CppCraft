@@ -29,7 +29,7 @@ two different digits (0, 1). We can call it "base two", or binary.
 
 In the same way that in base ten, `10` really means "one more than our highest
 digit 9"; in base two, `10` means "one more than our highest digit 1", and thus
-represent the number two.
+represents the number two.
 
 In binary, a 3-digit number can only express 8 different values: 0, 1, 10 (two),
 11 (three), 100 (four), 101 (five), 110 (six), and 111 (seven). It makes the
@@ -40,9 +40,9 @@ A digit in binary is called a **bit**.
 > There are 10 types of people: those who understand binary and those who don't.
 
 ```aside: Note
-We won't go in details over the binary representation of numbers for now as it
-is not required for our current purpose. If you wish to investigate the subject,
-there are many good resources online.
+We won't go into details over the binary representation of numbers for now as
+it is not required for our current purpose. If you wish to investigate the
+subject, there are many good resources online.
 - [Khan Academy](https://www.khanacademy.org/computing/computers-and-internet/xcae6f4a7ff015e7d:digital-information/xcae6f4a7ff015e7d:binary-numbers/a/bits-and-binary)
 - [Practical Networking YouTube](https://www.youtube.com/watch?v=RrJXLdv1i74)
 ```
@@ -139,9 +139,9 @@ The [Texas Instrument TMS320C28x](https://www.ti.com/lit/ug/spru514z/spru514z.pd
 architecture is a good example: in this architecture, a Byte is made of 16
 digits.
 
-Nowadays, such cases are exceptions, rare and far-apart. We will assume 8-bits
-Bytes in this course, as it is the common case and adapting what will be said
-to exotic larger-Byte cases should be straightforward.
+Nowadays, such cases are exceptions, rare and far between. We will assume
+8-bits Bytes in this course, as it is the common case and adapting what will be
+said to exotic larger-Byte cases should be straightforward.
 
 If we write portable code (code that should work on any computer) we can only
 rely on the "at least" guarantee and consider that on most architectures, a
@@ -249,7 +249,7 @@ digit is 0; when that switch is on, that specific digit is 1.
 The number `163` in this representation would be Switch 1, 3, 7, and 8 in
 position "On", and Switches 2, 4, 5, and 6 in position "Off".
 <br/>
-Or the sequece `true`, `false`, `true`, `false`, `false`, `false`, `true`,
+Or the sequence `true`, `false`, `true`, `false`, `false`, `false`, `true`,
 `true`.
 
 Note how this matches [the binary representation of `163`](#octet).
@@ -334,8 +334,8 @@ negative number: `-93`.
 ```
 
 ````pitfall: Subtlety
-Notice the asymetry between the largest `127` and the lowest `-128` values that
-can be represented with a signed Byte.
+Notice the asymmetry between the largest `127` and the lowest `-128` values
+that can be represented with a signed Byte.
 
 This is due to having `0` between the strictly positive and strictly negative
 numbers, but an even number of possible values for a Byte (256). So there are
@@ -416,9 +416,9 @@ made of 8<sup>th</sup>, we have -93/8 = `-11.625`.
 #### > Bytes as floating point...
 
 <span id="bytes-as-floating-point">The floating-point representation will make
-more sense later on, but I wanted to introduce it here, as it is heavily used in
-all kind of applications, and more tricky than most people realise. Don't worry
-if you don't get the details, it's a folded section for a reason. If you
+more sense later on, but I wanted to introduce it here, as it is heavily used
+in all kinds of applications, and more tricky than most people realise. Don't
+worry if you don't get the details, it's a folded section for a reason. If you
 remember that floating points are a tricky representation, that's good
 enough.</span>
 
@@ -566,7 +566,7 @@ made of 8<sup>th</sup> and add a leading 1 before it. Three 8<sup>th</sup> is
 
 We can finally form the final result: - 2<sup>-3</sup> × 1.375 = - 0.125 × 1.375 = `-0.171875`.
 
-So the value `163`, through the floating-point lense, is interpreted as
+So the value `163`, through the floating-point lens, is interpreted as
 `-0.171875`.
 ```
 

@@ -201,7 +201,7 @@ For the most part, we don't have to worry too much about the underlying value:
 the C++ compiler takes care of this for us, as long as we don't stray from its
 protecting embrace.
 
-```aside> Why going over these underlying values, then?
+```aside> Why go over these underlying values, then?
 The reason we didn't skip directly to this way of writing values with a type and
 the interpretation handled for us by the compiler is two-fold:
 - This is very much the philosophy of this course: we build everything from the
@@ -471,7 +471,7 @@ const int * const * pI8;
 
 The likelihood of encountering `pI7` in the wild, or to need this specific type,
 seems lower than `pI8` case. But regardless, our Outer const convention offers
-the same solution in both case, and for even more complex cases:
+the same solution in both cases, and for even more complex cases:
 
 **Use type aliasing to avoid ambiguity.**
 ```cpp

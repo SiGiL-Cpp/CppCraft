@@ -297,9 +297,9 @@ In fact, there are two to three different scopes:
   statement, even without braces, like for the `if`.
 
 There is an exception to the [variable shadowing](#pitfall-variable-shadowing)
-rule, though. Two variables with the same name, one in the outer scope, the
-other either in the `if` or `else` body statements will not compile and generate
-an error.
+rule, though. Two variables with the same name, one in the `if`'s intialisation
+or condition, the other either in the `if` or `else` body statements will not
+compile and generate an error.
 ````
 
 ### Branching
@@ -2357,10 +2357,10 @@ setting `result` to `2`.
 `case 80` and `case 100` illustrate a case where we might want to use this
 fallthrough behaviour: because `case 100` modifies `result` instead of setting
 its value, by omitting deliberately the `break` for `case 80`, this case sets
-`result` to `12`: `4 + 8`. We said before that most compilers issue a "warning"
-when a label falls through to the next. Here, we use the attribute
-`[[fallthrough]];` to tell the compiler that this behaviour here is desired,
-which removes the warning.
+`result` to `12`: `4 + 8`. We said before that a compiler could be configured
+to issue a "warning" when a label falls through to the next. Here, we use the
+attribute `[[fallthrough]];` to tell the compiler that this behaviour here is
+desired, which removes the warning.
 
 Any other value will go to the `default` case, setting `result` to `16`.
 

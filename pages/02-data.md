@@ -139,7 +139,7 @@ unassigned. That's another clever trick of UTF-8.
 After a Byte indicating that a character will be encoded over multiple Bytes,
 the following Bytes are called "Continuation Bytes" and taken inside that
 128-191 range (starting with 10 in binary). It might feel wasteful, but it is
-actually very helpful: it allows to start reading and UTF-8-encoded stream
+actually very helpful: it allows to start reading an UTF-8-encoded stream
 anywhere without confusion. Or to recover when a character is corrupted.
 
 #### æ–‡å­—åŒ–ã‘
@@ -223,7 +223,7 @@ possibilities are seemingly endless. Here are a few examples:
   1 and 4 Bytes per character .
 
 That's a lot of numbers to play with. Mostly, enough for our purpose. But one
-reasons we want such enormous ranges of numbers is also that we need room for
+reason we want such enormous ranges of numbers is also that we need room for
 calculations. Sometimes we will square, cube, or take an even higher power of a
 number. That makes for large values we need to be able to work with.
 
@@ -333,10 +333,10 @@ per second and 20,000 times per seconds, that's sound.
 So a series of values, each representing how much to pull or push the magnet,
 allows to represent exactly this movement.
 
-There has been several format over time. In some old format, we use an unsigned
-8-bit value. `0` means pulling the membrane as far as it goes, and `255` pushing it
-as far as it goes the other way, with `128` representing the position where the
-membrane is at rest.
+There have been several formats over time. In some old format, we use an
+unsigned 8-bit value. `0` means pulling the membrane as far as it goes, and
+`255` pushing it as far as it goes the other way, with `128` representing the
+position where the membrane is at rest.
 
 Modern formats usually use signed values, often over 16 bits (2 Bytes). The
 signed format gives a clearer `0` for leaving the membrane at rest.
